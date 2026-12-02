@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Repaso Clase E Florida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one study column under a green highway guide sign; views switch by hash. */
+:root {
+  --bg: #F2F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #E7ECE5;
+  --ink: #17201B;
+  --muted: #56625B;
+  --line: #D2D9D1;
+  --sign: #0D6B42;
+  --sign-ink: #FFFFFF;
+  --yellow: #F2BF00;
+  --ok: #1B7F48;
+  --ok-bg: #E1F2E7;
+  --bad: #BE1E31;
+  --bad-bg: #FBE6E8;
+  --focus: #0D6B42;
+  --font-display: "Overpass", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Overpass", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1412; --surface: #18201C; --surface-2: #212B26; --ink: #E5EBE7; --muted: #9AA69F; --line: #2E3934;
+    --sign: #14744A; --sign-ink: #FFFFFF; --yellow: #F2BF00; --ok: #4DBA7C; --ok-bg: #15301F; --bad: #F2687A; --bad-bg: #3A191E; --focus: #6BD8A1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1412; --surface: #18201C; --surface-2: #212B26; --ink: #E5EBE7; --muted: #9AA69F; --line: #2E3934;
+  --sign: #14744A; --sign-ink: #FFFFFF; --yellow: #F2BF00; --ok: #4DBA7C; --ok-bg: #15301F; --bad: #F2687A; --bad-bg: #3A191E; --focus: #6BD8A1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Guide sign header */
+.guide { background: var(--sign); color: var(--sign-ink); border-radius: 14px; padding: 5px; position: relative; }
+.guide-inner { border: 3px solid var(--sign-ink); border-radius: 10px; padding: 22px 22px 20px; display: grid; gap: 6px; }
+.guide .tab {
+  position: absolute; top: -14px; right: 24px; background: var(--sign); border: 3px solid var(--sign-ink);
+  border-radius: 8px 8px 0 0; border-bottom: none; padding: 2px 12px 4px;
+  font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+}
+.guide h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 7vw, 46px); line-height: 1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.guide p { margin: 0; font-size: 15px; font-weight: 600; opacity: .95; }
+.guide .shields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.shield { border: 2px solid var(--sign-ink); border-radius: 6px; padding: 2px 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+
+/* Nav */
+nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.tabs a {
+  text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; display: inline-flex; gap: 6px; align-items: center;
+}
+nav.tabs a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+nav.tabs .badge { background: var(--bad); color: #fff; border-radius: 999px; font-size: 12px; padding: 0 7px; min-width: 20px; text-align: center; }
+
+/* Generic blocks */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.panel h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.15; margin: 0; font-weight: 800; text-wrap: balance; }
+.panel h3 { font-size: 17px; margin: 0; font-weight: 800; }
+.lead { margin: 0; color: var(--muted); }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn {
+  border: 2px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 10px; padding: 10px 18px;
+  font-weight: 800; font-size: 16px;
+}
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.green { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--sign); }
+
+/* Status */
+.status { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.score-plate {
+  width: 112px; height: 112px; border-radius: 14px; border: 3px solid var(--ink); display: grid; place-items: center; align-content: center;
+  background: var(--surface);
+}
+.score-plate .big { font-family: var(--font-mono); font-size: 36px; font-weight: 700; line-height: 1; }
+.score-plate .small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.pill { display: inline-block; justify-self: start; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.neutral { background: var(--surface-2); color: var(--muted); }
+
+/* Plan checklist */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.plan li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.plan li:first-child { border-top: none; }
+.plan input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--sign); }
+.plan label { cursor: pointer; }
+.plan .time { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.plan li.done label { color: var(--muted); text-decoration: line-through; }
+.plan a { color: var(--sign); font-weight: 700; }
+
+/* Topic bars */
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 4px 10px; align-items: center; }
+.bar .name { font-weight: 700; font-size: 15px; min-width: 0; }
+.bar .pct { font-family: var(--font-mono); font-size: 14px; text-align: right; }
+.bar .track { grid-column: 1 / -1; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 99px; background: var(--muted); }
+.bar .fill.ok { background: var(--ok); }
+.bar .fill.mid { background: var(--yellow); }
+.bar .fill.bad { background: var(--bad); }
+
+/* Question card */
+.qcard { display: grid; gap: 14px; min-width: 0; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.qtopic { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.qsign { display: flex; justify-content: center; }
+.qsign svg { width: 132px; height: 132px; }
+.qtext { font-size: 20px; line-height: 1.35; font-weight: 700; margin: 0; text-wrap: pretty; }
+.term { border-bottom: 2px dotted var(--sign); }
+.vocab { font-size: 14px; color: var(--muted); background: var(--surface-2); border-radius: 8px; padding: 8px 12px; margin: 0; }
+.vocab b { color: var(--ink); }
+.opts { display: grid; gap: 8px; }
+.opt {
+  display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; text-align: left;
+  background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 16px; line-height: 1.4;
+}
+.opt .k { font-family: var(--font-mono); font-weight: 700; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt:disabled { cursor: default; }
+.opt.picked { border-color: var(--ink); background: var(--surface-2); }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.right .k { background: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .k { background: var(--bad); color: #fff; }
+.explain { border-left: 4px solid var(--ok); padding: 6px 0 6px 12px; margin: 0; }
+.explain.bad { border-left-color: var(--bad); }
+.explain strong { display: block; }
+
+.progress { display: grid; gap: 6px; }
+.progress .track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress .fill { height: 100%; background: var(--sign); transition: width .2s; }
+.progress .label { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+.chip[aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+.chip .p { font-family: var(--font-mono); font-size: 12px; opacity: .8; }
+
+/* Result */
+.result-head { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.review { display: grid; gap: 12px; }
+.review-item { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.review-item p { margin: 0; }
+.review-item .q { font-weight: 700; }
+.review-item .ans { color: var(--ok); font-weight: 700; }
+.review-item .yours { color: var(--bad); font-size: 14px; }
+.review-item .es { color: var(--muted); font-size: 15px; }
+.history { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Flashcards */
+.deck-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.flash {
+  min-height: 220px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface); padding: 24px;
+  display: grid; place-items: center; text-align: center; gap: 10px; width: 100%;
+}
+.flash .side { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.flash .face { font-size: clamp(22px, 5vw, 30px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.flash.back { background: var(--sign); color: var(--sign-ink); border-color: var(--sign); }
+.flash.back .side { color: var(--sign-ink); opacity: .85; }
+.flash svg { width: 120px; height: 120px; }
+.swatch { width: 120px; height: 80px; border-radius: 8px; border: 2px solid var(--line); }
+
+/* Errors list, notes */
+.note { background: var(--surface-2); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+.note p, .note ul { margin: 0; }
+.note ul { padding-left: 20px; }
+.empty { color: var(--muted); margin: 0; }
+.danger { color: var(--bad); }
+.small { font-size: 14px; color: var(--muted); }
+kbd { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
+
+@media (max-width: 480px) {
+  .panel { padding: 16px; }
+  .qtext { font-size: 18px; }
+  .status, .result-head { grid-template-columns: 1fr; }
+  .score-plate { width: 96px; height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="guide" aria-label="Examen teórico Clase E de Florida">
+    <span class="tab">Repaso</span>
+    <div class="guide-inner">
+      <h1>Clase E · Florida</h1>
+      <p>Examen teórico (Class E Knowledge Exam)</p>
+      <div class="shields">
+        <span class="shield">50 preguntas</span>
+        <span class="shield">40 para pasar</span>
+        <span class="shield">Solo en inglés</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#inicio" data-v="inicio">Inicio</a>
+    <a href="#simulacro" data-v="simulacro">Simulacro</a>
+    <a href="#practica" data-v="practica">Práctica por tema</a>
+    <a href="#tarjetas" data-v="tarjetas">Tarjetas</a>
+    <a href="#errores" data-v="errores">Mis errores <span class="badge" id="errBadge" hidden>0</span></a>
+  </nav>
+
+  <main id="view" class="wrap" aria-live="polite"></main>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ---------- Question bank: [topic, prompt, correct, [wrong x3], explicación, sign] ---------- */
+const TOPICS = {
+  S: "Señales", M: "Semáforos y líneas", P: "Derecho de paso", V: "Velocidad y distancias",
+  R: "Rebasar y girar", E: "Estacionar", C: "Compartir la vía", N: "Noche y emergencias", L: "Alcohol, leyes y licencia"
+};
+const RAW = [
+["S","What does this sign mean?","Come to a complete stop",["Slow down and go if the way is clear","Do not enter","Yield to traffic on your right"],"Octágono rojo = STOP: alto total en la línea de alto (o antes del paso peatonal o de la intersección).","stop"],
+["S","What does this sign mean?","Slow down and give the right-of-way to traffic crossing your path",["Come to a complete stop every time","Merge into the left lane","No passing zone ahead"],"YIELD: bajar la velocidad y ceder. Si está libre, podés seguir despacio sin detenerte.","yield"],
+["S","This sign is posted on the left side of the road. It means:","No passing zone",["Yield ahead","School crossing","Road narrows"],"El banderín (pennant) va a la izquierda y marca el inicio de la zona de no rebasar.","pennant"],
+["S","A five-sided sign like this warns of:","A school zone or school crossing",["A railroad crossing","A hospital zone","A construction zone"],"Pentágono amarillo-verde = escuela o cruce escolar. Ojo con niños siempre, no solo en horario de clases.","school"],
+["S","What does this round yellow sign mean?","Railroad crossing ahead",["Roundabout ahead","Rest area ahead","Road closed ahead"],"Círculo amarillo con X y RR = aviso anticipado de cruce de tren. Bajá la velocidad y preparate para parar.","rr"],
+["S","At a railroad crossing, this crossbuck sign means you must:","Yield to trains",["Stop only when the gate is down","Sound your horn before crossing","Speed up to cross quickly"],"El crossbuck es un ceda el paso: el tren siempre tiene prioridad.","crossbuck"],
+["S","You see this sign facing you. What should you do?","Turn around immediately; you are going the wrong way",["Slow down and keep going","Move to the left lane","Stop and wait for traffic to clear"],"WRONG WAY: vas en sentido contrario. No pases de la señal y da la vuelta de inmediato.","wrongway"],
+["S","What does this sign mean?","Do not enter",["No parking","Stop ahead","One-way traffic"],"Do Not Enter: calle de un sentido o rampa en la que no podés entrar.","donotenter"],
+["S","Yellow diamond-shaped signs like this one:","Warn you of hazards or conditions ahead",["Give directions and distances","Mark recreation areas","Show services such as gas and food"],"Rombo amarillo = advertencia. Esta indica curva adelante: bajá la velocidad y no rebases.","diamond"],
+["S","A white rectangular sign like this is a:","Regulatory sign that sets a rule you must obey",["Warning sign","Guide sign","Service sign"],"Blanco y negro = regulatoria: fija reglas y límites que son ley.","speed"],
+["S","What does this sign mean?","No U-turn",["No left turn","Turn around here","Curve ahead"],"Círculo rojo con raya = prohibido lo que muestra. Aquí: no dar vuelta en U.","nouturn"],
+["S","Orange signs are used for:","Construction and maintenance work zones",["School zones","Hospitals","Rest areas"],"Naranja = obras y mantenimiento.",null],
+["S","Fluorescent yellow-green signs warn of:","School, pedestrian and bicycle activity",["Construction work","Railroad crossings","Toll roads"],"Amarillo-verde fluorescente = escuela, peatones y ciclistas.",null],
+["S","Brown and white signs point to:","Parks, recreation and historical sites",["Hospitals","Construction areas","Speed limits"],"Café = recreación, parques, sitios culturales e históricos.",null],
+["S","Blue and white signs show:","Driver services such as gas, food and lodging",["Construction zones","School zones","Speed limits"],"Azul = servicios (y parqueo para discapacitados).",null],
+["S","Green signs give:","Directions and distances",["Warnings about hazards","Rules you must obey","Construction information"],"Verde = guía: direcciones y distancias.",null],
+["S","Which color is used on STOP, YIELD, DO NOT ENTER and WRONG WAY signs?","Red",["Orange","Yellow","Blue"],"Rojo = alto, ceda, no entrar, sentido contrario.",null],
+["S","A small sign under a curve warning sign shows \"25 MPH\". This is:","The highest safe speed for the curve",["The minimum speed for the curve","The speed limit for trucks only","The speed limit after the curve"],"Advisory speed: velocidad máxima segura para esa curva.",null],
+["S","A \"Divided Highway Ends\" sign means:","The road will soon have two-way traffic; keep to the right",["The road ahead is closed","You may now pass on the left","The highway becomes one-way"],"El divisor termina 350–500 pies adelante; pasás a una vía de doble sentido.",null],
+["S","A \"Soft Shoulder\" sign means:","The ground beside the road is soft; leave the pavement only in an emergency",["The road is slippery when wet","Trucks must use the shoulder","The shoulder is a parking area"],"Soft shoulder = orilla blanda: no te salgas del pavimento salvo emergencia.",null],
+["S","Interstate highways with even numbers usually run:","East and west",["North and south","In a loop around a city","Only along the coast"],"Pares = Este-Oeste; impares = Norte-Sur.",null],
+["S","On Florida interstates, exit numbers match:","The mile markers",["The order of the exits from the state line","The speed limit","The number of lanes"],"En Florida, el número de salida coincide con el marcador de milla.",null],
+["S","In a work zone, the stripes on barricades slope downward:","In the direction traffic must travel",["Toward oncoming traffic","Toward the center of the road","In no particular direction"],"Las rayas bajan hacia el lado por donde debe pasar el tráfico.",null],
+["S","Where are speeding fines doubled?","In school zones and in work zones when workers are present",["On all interstates","On toll roads","Anywhere at night"],"Speeding Fines Doubled: zonas escolares activas y zonas de trabajo con trabajadores.",null],
+["S","A \"Begin Right Turn Lane – Yield to Bikes\" sign means:","As you enter the turn lane, yield to bicyclists going straight",["Bicyclists must yield to you","Bicycles are not allowed in this lane","You may turn right without stopping"],"Al entrar al carril de giro derecho, cedé a los ciclistas que siguen recto.",null],
+["S","White X-shaped markings painted next to railroad tracks (the dynamic envelope) show:","The area where you must never stop",["A place to wait for the train","A bicycle crossing","A pedestrian crosswalk"],"Dynamic envelope: zona que necesita el tren para pasar. Nunca te detengas ahí.",null],
+["S","\"Slower Traffic Keep Right\" means:","Slower vehicles must use the right lane unless passing",["Only trucks may use the right lane","The right lane ends ahead","You must pass on the right"],"El tráfico lento va a la derecha y sale del carril izquierdo si lo alcanza alguien más rápido.",null],
+
+["M","A steady yellow light means:","The light is about to turn red; stop if you can do so safely",["Speed up to get through before it turns red","The light will stay yellow; proceed with caution","Stop only if pedestrians are present"],"Amarilla fija = va a cambiar a rojo. Pará si podés hacerlo con seguridad.",null],
+["M","A flashing yellow light means:","Proceed with caution",["Come to a complete stop","The signal is broken; treat it as an all-way stop","Only pedestrians may cross"],"Amarilla intermitente = precaución (intersección peligrosa, curva o cruce escolar).",null],
+["M","A flashing red light means:","Stop completely, then go when it is safe",["Slow down and proceed with caution","The light is about to turn green","Stop only if other cars are present"],"Roja intermitente = igual que STOP.",null],
+["M","A flashing yellow arrow means:","You may turn, but you must yield to oncoming traffic and pedestrians",["You have a protected turn","Turns are not allowed","Stop and wait for the green arrow"],"Flecha amarilla intermitente: el de enfrente tiene verde. Podés girar cediendo.",null],
+["M","A green arrow is showing at the same time as a red light. You may:","Turn in the direction of the arrow from the proper lane, yielding to traffic and pedestrians in the intersection",["Go straight through the intersection","Turn only after stopping for 3 seconds","Not move until the light turns green"],"Flecha verde con roja: girás desde el carril correcto, cediendo a los que ya están en la intersección.",null],
+["M","A traffic signal is not working and no officer is present. You should:","Treat the intersection as an all-way stop",["Proceed with caution without stopping","Yield only to vehicles on your left","Use your horn and go"],"Semáforo apagado = alto en todas direcciones (4-way stop).",null],
+["M","A police officer is directing traffic at an intersection with a working traffic light. You must:","Obey the officer",["Obey the traffic light","Do whichever seems safer","Wait for the light to turn green"],"El oficial manda sobre el semáforo.",null],
+["M","A red X above a lane means:","Never drive in that lane",["The lane is about to close","You may use the lane with caution","The lane is for buses only"],"X roja = carril cerrado. X amarilla = va a cerrar. Flecha verde = podés usarlo.",null],
+["M","When may you turn left on a red light?","After stopping, from a one-way street onto another one-way street with traffic moving left",["Never","After stopping, from any street","Only when traffic is light"],"Solo de una calle de un sentido a otra de un sentido hacia la izquierda, después de parar y cediendo.",null],
+["M","A single solid white line between two lanes going the same way means:","Stay in your lane; cross it only to avoid a hazard",["You may change lanes freely","Traffic moves in opposite directions","The lane is for buses only"],"Blanca continua = no cruzar salvo para evitar un peligro.",null],
+["M","Double solid white lines between lanes mean:","Lane changes are not allowed",["You may change lanes with caution","The lanes go in opposite directions","Passing is allowed on the left"],"Doble blanca continua = prohibido cruzar o cambiarse de carril.",null],
+["M","Yellow lines on the road separate:","Traffic moving in opposite directions",["Traffic moving in the same direction","Bicycle lanes from car lanes","Parking spaces"],"Amarillo = sentidos opuestos. Blanco = mismo sentido.",null],
+["M","Double solid yellow lines in the center of the road mean:","No passing in either direction",["Passing is allowed for both directions","Passing is allowed only during the day","You may change lanes freely"],"Nadie rebasa. Solo se cruzan para girar a la izquierda o rebasar a un ciclista con seguridad.",null],
+["M","Double yellow lines: solid on your side, broken on the other side. This means:","You may not pass",["You may pass when it is safe","Only trucks may pass","You must turn left"],"Si la continua está de tu lado, vos no rebasás (el otro sí).",null],
+["M","Double yellow lines: broken on your side, solid on the other side. This means:","You may pass when it is safe",["You may not pass","The road ends","You must stop"],"Discontinua de tu lado = podés rebasar con seguridad.",null],
+["M","The center lane of a road is marked with left-turn arrows going both ways. You may use it to:","Make left turns from either direction",["Pass slower vehicles","Drive for long distances","Park temporarily"],"Carril central de giro: solo para girar a la izquierda, nunca para rebasar.",null],
+["M","A ramp signal at an expressway entrance shows red. You should:","Wait for the green light before entering",["Enter if there is a gap","Use the shoulder to enter","Honk and enter slowly"],"El semáforo de rampa alterna rojo y verde; esperá el verde.",null],
+["M","A drawbridge signal is flashing yellow. This means:","The bridge is in operation; slow down and prepare to stop",["The bridge is closed for repairs","You may cross quickly","Only pedestrians may cross"],"Amarillo intermitente en puente levadizo = está operando.",null],
+["M","You see red reflectors facing you on the lane lines. This means:","You are on the wrong side of the road",["A school zone is ahead","The lane is ending","A railroad crossing is ahead"],"Reflectores rojos de frente = sentido contrario. Corregí de inmediato.",null],
+["M","At a stop line, you must stop:","Before any part of your vehicle crosses the line",["With your front wheels on the line","After the crosswalk","Only if another car is coming"],"Ninguna parte del carro debe pasar la línea de alto.",null],
+["M","A single solid white line along the right side of the road marks:","The right edge of the road",["A bicycle lane","A no-parking zone","The center of the road"],"Blanca al borde = borde derecho. Amarilla al borde izquierdo en vías divididas y de un sentido.",null],
+["M","A diamond symbol painted in a lane means:","The lane is reserved for certain vehicles, such as buses, carpools or bicycles",["The lane is closing","A railroad crossing is ahead","The road is slippery"],"Rombo en el carril = carril restringido (HOV, buses, bicis).",null],
+
+["P","At an all-way stop, which vehicle goes first?","The first vehicle to arrive",["The vehicle on the left","The largest vehicle","The vehicle going straight"],"Pasa el primero que llegó.",null],
+["P","Two vehicles arrive at an all-way stop at the same time. Who must yield?","The driver on the left yields to the driver on the right",["The driver on the right yields to the driver on the left","The driver going straight yields","Neither; both may go"],"Si llegan juntos, cada uno cede al de su derecha.",null],
+["P","At a two-way stop, who must yield?","The vehicle turning yields to the vehicle going straight",["The vehicle going straight yields to the one turning","The larger vehicle yields","The vehicle on the right yields"],"En alto de dos vías, el que gira cede al que va recto.",null],
+["P","Traffic in a roundabout moves:","Counterclockwise",["Clockwise","In either direction","Clockwise at night only"],"Rotonda = sentido contrario a las agujas del reloj.",null],
+["P","When entering a roundabout, you must:","Yield to traffic already in the roundabout",["Expect traffic inside to yield to you","Always come to a complete stop","Change lanes inside to exit"],"Se cede al que ya circula. Adentro no se cambia de carril ni se detiene; señalizar al salir.",null],
+["P","In a multi-lane roundabout, which lane do you use to make a U-turn?","The left lane",["The right lane","Either lane","The shoulder"],"Derecho = recto o derecha. Izquierdo = recto, izquierda o U.",null],
+["P","You are leaving a private driveway to enter a road. You must yield to:","Vehicles on the road and pedestrians and bicyclists on the sidewalk",["Only vehicles coming from the left","No one if you signal","Only pedestrians"],"Saliendo de driveway o callejón se cede a los que ya están en la vía y en la acera.",null],
+["P","At an open intersection (no signs or signals), you must yield if:","You are entering a paved road from an unpaved road",["You are on the paved road","You are going straight and another car wants to turn left","You arrived first"],"También cedés si ya hay alguien adentro, si entrás a carretera estatal desde secundaria o si girás a la izquierda con alguien de frente.",null],
+["P","You are turning left on a green light (no arrow). You must:","Yield to oncoming traffic and pedestrians",["Go first because you have a green light","Turn quickly before oncoming cars arrive","Wait for the light to turn yellow"],"Giro a la izquierda sin flecha = ceder al tráfico de frente y a peatones.",null],
+["P","You are entering a state highway from a secondary road at an open intersection. You must:","Yield to traffic on the state highway",["Expect highway traffic to yield to you","Enter without stopping","Honk before entering"],"El que entra desde la vía secundaria cede.",null],
+["P","An ambulance with its siren and lights on is coming toward you. You must:","Pull over to the closest edge of the road and stop until it passes",["Speed up to get out of its way","Stop in your lane immediately","Keep driving at the same speed"],"Orillarse al borde más cercano y parar, sin bloquear intersecciones.",null],
+["P","A funeral procession is going through an intersection. You must:","Yield to the procession, even if your light is green",["Go if your light is green","Drive between the vehicles if there is space","Honk and proceed"],"Una vez que el carro líder entra, el cortejo sigue aunque haya semáforo.",null],
+["P","A public transit bus has signaled and is leaving a bus bay to re-enter traffic in your direction. You must:","Yield to the bus",["Speed up to pass it","Honk to warn it","Change lanes without signaling"],"Hay que ceder al bus de transporte público que vuelve al tráfico desde su bahía.",null],
+["P","A pedestrian with a white cane with a red tip is crossing ahead. You must:","Come to a complete stop and yield",["Honk to warn the person","Drive around the person slowly","Flash your lights and proceed"],"Bastón blanco con punta roja = persona con discapacidad visual: parada total y ceder.",null],
+["P","A car in the lane next to you is stopped at a crosswalk. You should:","Stop; do not pass, because a pedestrian may be crossing",["Pass carefully","Honk and pass","Change lanes and continue"],"Prohibido rebasar a un vehículo detenido en un paso peatonal.",null],
+["P","On a multi-lane road, a police car is stopped on the shoulder with lights flashing. You must:","Move out of the lane closest to it, or slow to 20 MPH below the limit if you can't",["Stop behind it","Slow down 5 MPH","Keep driving normally"],"Move Over: dejar libre el carril de al lado (señalizando). Si no podés, 20 MPH menos.",null],
+["P","Under the Move Over Law, on a two-lane road you must:","Slow to 20 MPH below the posted speed limit",["Stop completely","Slow down 10 MPH","Cross the center line"],"En 2 carriles: 20 MPH bajo el límite.",null],
+["P","Under the Move Over Law, if the posted speed limit is 20 MPH or less, you must slow to:","5 MPH",["10 MPH","15 MPH","0 MPH"],"Con límite de 20 o menos: 5 MPH.",null],
+["P","Does the Move Over Law apply to a broken-down car on the shoulder with its hazard lights on?","Yes",["No, only to police cars","No, only to tow trucks","Only at night"],"Aplica también a vehículos averiados con hazards, bengalas o señales, o con personas visibles.",null],
+["P","A bicyclist riding in a crosswalk is considered:","A pedestrian",["A motor vehicle","A trespasser","A slow-moving vehicle"],"En paso peatonal o driveway, ciclistas y patinadores cuentan como peatones.",null],
+["P","When merging onto a highway from an acceleration lane, you must:","Yield to traffic on the highway",["Expect highway traffic to make room","Stop at the end of the ramp","Merge at a much slower speed than traffic"],"Te incorporás cediendo al tráfico de la autopista, a la velocidad del flujo.",null],
+
+["V","Unless otherwise posted, the speed limit in a school zone is:","20 MPH",["15 MPH","25 MPH","30 MPH"],"Zona escolar = 20 MPH.",null],
+["V","Unless otherwise posted, the speed limit in a residential or business area is:","30 MPH",["25 MPH","35 MPH","40 MPH"],"Residencial, comercial o municipal = 30 MPH.",null],
+["V","Unless otherwise posted, the speed limit on streets and highways is:","55 MPH",["50 MPH","60 MPH","65 MPH"],"Calles y carreteras = 55 MPH.",null],
+["V","The maximum speed limit on a Florida limited access highway is:","70 MPH",["65 MPH","75 MPH","80 MPH"],"70 MPH. En Florida el límite nunca pasa de 70.",null],
+["V","On a highway with a posted speed limit of 70 MPH, the minimum speed is:","50 MPH",["40 MPH","45 MPH","55 MPH"],"Mínimo 50. Manejar muy lento también se multa.",null],
+["V","Is it legal to drive up to 10 MPH over the speed limit?","No; any speed over the limit can get you a ticket",["Yes, on highways","Yes, if traffic is light","Yes, when passing"],"El \"speeding buffer\" es un mito.",null],
+["V","Posted speed limits show the fastest speed you may drive:","Under favorable conditions",["At all times, in any weather","Only at night","Only in light traffic"],"Con lluvia, niebla o tráfico debés ir más lento que el límite.",null],
+["V","In good conditions, keep a following distance of at least:","4 seconds",["2 seconds","1 second","1 car length"],"Mínimo 4 segundos; más con mal clima.",null],
+["V","A truck towing another vehicle may not follow another truck closer than:","300 feet",["100 feet","200 feet","500 feet"],"Fuera de ciudades: 300 pies.",null],
+["V","At 50 MPH, your total stopping distance is at least about:","268 feet",["100 feet","158 feet","500 feet"],"Total = percepción + reacción (55 pies) + frenado (158 pies) ≈ 268 pies.",null],
+["V","At 50 MPH on dry pavement, braking distance alone is about:","158 feet",["55 feet","268 feet","50 feet"],"Frenado a 50 MPH ≈ 158 pies.",null],
+["V","If you double your speed, your braking distance and force of impact become:","4 times greater",["2 times greater","3 times greater","8 times greater"],"Doble = ×4. Triple = ×9. Cuádruple = ×16.",null],
+["V","If you triple your speed, the force of impact becomes:","9 times greater",["3 times greater","6 times greater","12 times greater"],"Triple = ×9.",null],
+["V","The average reaction time for an alert driver is:","3/4 second to 1 second",["2 to 3 seconds","1/10 of a second","4 seconds"],"Percepción y reacción: ¾ a 1 segundo cada una.",null],
+["V","Another driver is following you too closely. You should:","Slow down and keep to the right",["Brake suddenly to warn them","Speed up","Move to the left lane"],"Si te van pegado: bajá la velocidad y mantenete a la derecha.",null],
+["V","Can you get a ticket for driving too slowly?","Yes, if you block or delay normal traffic",["No, only for speeding","Only on toll roads","Only at night"],"Ir tan lento que estorbes es ilegal. Si vas más lento, carril derecho.",null],
+["V","You must not follow a fire truck responding to an emergency closer than:","500 feet",["100 feet","200 feet","300 feet"],"500 pies detrás de bomberos en emergencia.",null],
+["V","You should increase your following distance when:","Following a motorcycle",["Driving on a dry, clear day","Driving in light traffic","Following a small car"],"Aumentar con lluvia, poca visibilidad, al ser rebasado, con carga, detrás de motos, buses o camiones.",null],
+["V","The fine for going more than 50 MPH over the speed limit (first offense) is:","$1,000",["$100","$250","$500"],"$1,000 la primera vez y $2,500 la segunda. Hoy además es delito penal (Super Speeder).",null],
+
+["R","You must signal at least how far before making a turn?","100 feet",["50 feet","200 feet","500 feet"],"Mínimo 100 pies antes.",null],
+["R","Passing on the right is allowed only when:","There are two or more lanes going your way, or the vehicle ahead is turning left",["The driver ahead is going slowly","You are on a two-lane road","You use your horn"],"Por la derecha solo con 2+ carriles en tu sentido o si el de adelante gira a la izquierda.",null],
+["R","After passing, you must return to the right side before coming within how far of an oncoming vehicle?","200 feet",["100 feet","300 feet","500 feet"],"200 pies.",null],
+["R","After passing a vehicle, it is safe to return to your lane when:","You can see its tires in your rear-view mirror",["You are one car length ahead","The other driver flashes the lights","You hear its horn"],"Cuando ves las llantas del rebasado en el retrovisor; señalizá al volver.",null],
+["R","You may not pass within how many feet of an intersection, bridge, tunnel or railroad crossing?","100 feet",["50 feet","200 feet","500 feet"],"100 pies.",null],
+["R","On a hill or curve, you may not pass unless you can see ahead at least:","500 feet",["100 feet","200 feet","300 feet"],"Sin 500 pies de visibilidad, no se rebasa.",null],
+["R","Another vehicle is passing you. You should:","Not speed up, and move to the right side of your lane",["Speed up so they pass quickly","Move to the left side of your lane","Brake hard"],"Cuando te rebasan: no acelerar y orillarte en tu carril.",null],
+["R","Is it legal to go over the speed limit while passing?","No",["Yes, for a short time","Yes, on highways","Yes, if you signal"],"Es ilegal pasarse del límite al rebasar.",null],
+["R","When you turn right, you should end your turn in:","The right lane of the road you enter",["Any lane","The left lane","The center lane"],"Giro derecho termina en el carril derecho. El izquierdo, en cualquier carril permitido.",null],
+["R","You reach an intersection where you want to turn, but you are in the wrong lane. You should:","Go on to the next intersection and turn from the proper lane",["Turn from the lane you are in","Stop and wait to change lanes","Back up"],"Nunca giros de último momento.",null],
+["R","The hand signal for a left turn is:","Left arm extended straight out",["Left arm bent upward","Left arm bent downward","Right arm extended"],"Izquierda = brazo recto. Derecha = doblado arriba. Parar = doblado abajo.",null],
+["R","The hand signal for a right turn is:","Left arm bent upward",["Left arm extended straight out","Left arm bent downward","Waving your arm"],"Brazo izquierdo doblado hacia arriba.",null],
+["R","The hand signal for slowing down or stopping is:","Left arm bent downward",["Left arm bent upward","Left arm straight out","Right arm out the window"],"Brazo izquierdo doblado hacia abajo.",null],
+["R","Where should you never make a three-point turn?","On a curve, a hill or a highway",["On a quiet residential street","On a narrow road","In daylight"],"Tampoco donde se prohíbe la vuelta en U.",null],
+["R","You may use a three-point turn when:","The road is too narrow for a U-turn and you can't go around the block",["You missed your exit on the highway","Traffic is heavy","You are on a curve"],"Solo como último recurso en calles angostas.",null],
+["R","Before changing lanes, you should check your blind spots by:","Turning your head and looking over your shoulder",["Using only your inside mirror","Using only your side mirror","Honking first"],"Los espejos no cubren los puntos ciegos.",null],
+["R","Using your turn signal to tell the driver behind you that it is safe to pass is:","Illegal",["Polite","Required","Recommended at night"],"Es ilegal usar la direccional para eso.",null],
+["R","On a two-lane highway, you may drive in the left lane only:","When passing, where passing is allowed",["When going faster than 55 MPH","At night","When the right lane is busy"],"En 2 carriles siempre a la derecha, salvo para rebasar.",null],
+["R","Florida law says you must move out of the left lane when:","A faster vehicle is coming up behind you",["It is raining","You are going the speed limit","You are on a one-way street"],"Si te alcanza alguien más rápido, salí del carril izquierdo.",null],
+["R","How many vehicles should you try to pass at one time?","One",["Two","Three","As many as you can see"],"Rebasar varios a la vez es peligroso.",null],
+
+["E","When parallel parking, your wheels must be no farther from the curb than:","12 inches",["6 inches","18 inches","24 inches"],"Máximo 12 pulgadas.",null],
+["E","You may not park within how many feet of a fire hydrant?","15 feet",["10 feet","20 feet","30 feet"],"Hidrante = 15 pies.",null],
+["E","You may not park within how many feet of an intersection?","20 feet",["15 feet","30 feet","50 feet"],"Intersección = 20 pies.",null],
+["E","You may not park within how many feet of the entrance to a fire station?","20 feet",["15 feet","30 feet","50 feet"],"Estación de bomberos, ambulancia o rescate = 20 pies.",null],
+["E","You may not park within how many feet of a stop sign or traffic signal?","30 feet",["15 feet","20 feet","50 feet"],"STOP, semáforo o luz intermitente = 30 pies.",null],
+["E","You may not park within how many feet of a railroad crossing?","50 feet",["15 feet","30 feet","100 feet"],"Cruce de tren = 50 pies.",null],
+["E","When parking downhill, turn your front wheels:","Toward the curb (to the right)",["Away from the curb","Straight ahead","To the left"],"Bajada = hacia el bordillo, con o sin bordillo.",null],
+["E","When parking uphill next to a curb, turn your front wheels:","Away from the curb (to the left)",["Toward the curb","Straight ahead","To the right"],"Subida con bordillo = lejos del bordillo.",null],
+["E","When parking uphill where there is no curb, turn your front wheels:","To the right",["To the left","Straight ahead","Toward the center line"],"Sin bordillo: a la derecha, para que ruede fuera del tráfico.",null],
+["E","With a manual transmission, when you park uphill you should leave the car in:","First gear",["Reverse","Neutral","Third gear"],"Manual: subida = primera, bajada = reversa. Automático: Park.",null],
+["E","With a manual transmission, when you park downhill you should leave the car in:","Reverse",["First gear","Neutral","Second gear"],"Bajada = reversa.",null],
+["E","Before leaving your parked car, Florida law requires you to:","Take the keys out",["Leave the engine running","Turn on the hazard lights","Leave a window open"],"La ley exige sacar las llaves. Freno de mano, Park, apagar y cerrar.",null],
+["E","Driving with only your parking lights on instead of headlights is:","Illegal",["Legal at dusk","Legal in fog","Legal in the city"],"Prohibido manejar solo con luces de parqueo.",null],
+["E","On a two-way street, you should park:","On the right side, facing the direction of traffic",["On either side","On the left side","Facing oncoming traffic"],"Siempre a la derecha y en el sentido del tráfico (salvo calle de una vía).",null],
+["E","Where is parking NOT allowed?","On a bridge",["In a marked parking space","In a parking lot","On a residential street with no signs"],"Tampoco en pasos peatonales, aceras, carriles de bici, intersecciones, túneles, pasos elevados o junto a bordillo amarillo.",null],
+["E","A curb painted yellow means:","No parking",["Loading zone for 30 minutes","Disabled parking","Parking for buses only"],"Bordillo amarillo = no estacionar.",null],
+
+["C","When passing a bicyclist, you must leave at least:","3 feet",["2 feet","5 feet","6 feet"],"Mínimo 3 pies y a baja velocidad.",null],
+["C","You want to turn right and a bicyclist is in the bike lane next to you. You should:","Yield to the bicyclist and turn behind them",["Speed up and turn in front of them","Honk so they stop","Turn at the same time"],"Cedé y girá detrás del ciclista.",null],
+["C","May a car share a lane with a motorcycle?","No; the motorcycle is entitled to the full lane",["Yes, if the lane is wide","Yes, in heavy traffic","Yes, if the motorcycle is slow"],"Nunca compartir carril con una moto.",null],
+["C","A motorcycle can seem:","Farther away than it really is",["Closer than it really is","Bigger than it really is","Slower than it really is"],"Por su tamaño cuesta calcular distancia y velocidad.",null],
+["C","Behind a motorcycle, keep a following distance of:","More than 4 seconds",["2 seconds","1 car length","Exactly 3 seconds"],"Más de 4 segundos; las motos frenan más rápido.",null],
+["C","On a two-lane road, a school bus stops with its stop signal out. Who must stop?","Traffic in both directions",["Only traffic behind the bus","Only traffic facing the bus","No one, if no children are visible"],"Doble sentido sin barrera: paran todos.",null],
+["C","A school bus is stopped across a median at least 5 feet wide (unpaved or raised). Traffic going the opposite direction must:","Proceed with caution",["Stop until the bus leaves","Stop for 10 seconds","Honk and continue"],"Con mediana sin pavimentar de 5+ pies o barrera elevada, el sentido contrario no para.",null],
+["C","A school bus is stopped across a highway divided only by painted lines. Traffic in the opposite direction must:","Stop",["Proceed with caution","Slow to 20 MPH","Move to the left lane"],"Las líneas pintadas no son barrera: todos paran.",null],
+["C","When a school bus stops with its stop signal out, traffic going the same direction must:","Always stop",["Stop only on two-lane roads","Pass on the left with caution","Slow to 15 MPH"],"En el mismo sentido del bus siempre se para.",null],
+["C","Children and a crossing guard are in a crosswalk. You must:","Stop at the stop line, not in the crosswalk",["Stop in the crosswalk","Drive around them slowly","Honk and wait"],"Ceder y parar en la línea de alto.",null],
+["C","The \"No Zone\" is:","The large blind spots around trucks and buses",["A no-parking area","A zone where passing is not allowed","A school zone"],"Puntos ciegos grandes adelante, atrás y a los lados de camiones.",null],
+["C","A large truck is making a wide right turn. You should:","Never drive between the truck and the curb",["Pass it on the right","Follow it closely","Honk to warn it"],"El camión abre a la izquierda para girar a la derecha y no te ve.",null],
+["C","After passing a large truck, return to its lane only when:","You can see the cab in your rear-view mirror",["You are one car length ahead","You pass its front wheels","The truck honks"],"No te metas muy pronto: los camiones no frenan rápido.",null],
+["C","You are stopped behind a truck on an uphill road. You should:","Leave extra space and stay to the left in your lane",["Stop very close behind it","Use your high beams","Pass it on the right"],"Puede irse hacia atrás al arrancar; a la izquierda de tu carril te ve.",null],
+["C","When a train is approaching, you must stop:","Between 15 and 50 feet from the nearest rail",["Right on the tracks","Within 5 feet of the rail","More than 100 feet away"],"Nunca sobre la vía ni a menos de 15 pies.",null],
+["C","Your car stalls on the tracks and a train is coming. You should:","Get everyone out and run away from the tracks at a 45-degree angle toward the train",["Stay in the car with seat belts on","Try to restart the car","Run along the tracks away from the train"],"Correr a 45°, alejándote de la vía y hacia el lado del tren, evita los escombros.",null],
+["C","After railroad warning lights start flashing, a train can reach the crossing in as little as:","20 seconds",["5 seconds","60 seconds","2 minutes"],"Mínimo 20 segundos.",null],
+["C","A golf cart may cross a state road only where the posted speed limit is:","45 MPH or less",["25 MPH or less","35 MPH or less","55 MPH or less"],"Y solo en intersección con control de tráfico.",null],
+["C","A low-speed vehicle (LSV) may only be driven on streets with a speed limit of:","35 MPH or less",["25 MPH or less","45 MPH or less","55 MPH or less"],"Además necesita licencia, registro y seguro.",null],
+["C","A motorcycle rider does not have to wear a helmet only if they are:","21 or older and have at least $10,000 of medical insurance",["18 or older","Riding under 35 MPH","Riding in the city"],"21+ con seguro médico de $10,000.",null],
+["C","Bicycle riders and passengers must wear a helmet if they are under age:","16",["12","18","21"],"Menores de 16.",null],
+["C","At night, a bicycle must have:","A white front light visible from 500 feet and a red rear reflector and light visible from 600 feet",["Only a red rear reflector","Only a front reflector","Flashing blue lights"],"Luz blanca adelante (500 pies), reflector y luz roja atrás (600 pies).",null],
+["C","Where there is no sidewalk, pedestrians should walk:","On the left shoulder, facing traffic",["On the right shoulder, with traffic","In the middle of the lane","On either side"],"De frente al tráfico.",null],
+["C","Under Florida law, a bicycle is:","A vehicle, with the same rights and duties as other drivers",["A toy","A pedestrian device","Not allowed on roads"],"Es un vehículo (excepto en autopistas de acceso limitado).",null],
+["C","At night, when following a large truck you should:","Use low beams so you don't blind the driver through the mirrors",["Use high beams so the driver sees you","Follow closely so you can see the road","Flash your lights often"],"Las luces altas rebotan en sus espejos grandes.",null],
+
+["N","You must use your headlights:","Between sunset and sunrise",["Only after midnight","Only on highways","Only when it rains"],"Y también con lluvia, niebla o humo, y siempre que uses el limpiaparabrisas.",null],
+["N","At night, dim your high beams when an oncoming vehicle is within:","500 feet",["200 feet","300 feet","1,000 feet"],"500 pies del que viene de frente.",null],
+["N","At night, use low beams when you are following a vehicle within:","300 feet",["100 feet","200 feet","500 feet"],"300 pies del que va adelante.",null],
+["N","High beam headlights let you see about:","450 feet ahead",["150 feet ahead","250 feet ahead","1,000 feet ahead"],"Altas ≈ 450 pies (útiles a más de 25 MPH). Bajas ≈ 150 pies.",null],
+["N","When driving in fog, you should use:","Low beam headlights",["High beam headlights","Parking lights only","No lights"],"Las altas rebotan en la niebla.",null],
+["N","When you turn on your windshield wipers, you must also turn on your:","Headlights",["Hazard lights","High beams","Interior light"],"Limpiaparabrisas encendido = faros encendidos.",null],
+["N","Roads are most slippery:","When it first starts to rain after a dry period",["After it has rained for several hours","On sunny days","Right after the road is cleaned"],"El aceite acumulado sube con las primeras lluvias.",null],
+["N","Hydroplaning happens when:","Your tires ride on a thin layer of water instead of the road",["Your brakes overheat","You drive on gravel","Your engine floods"],"Aumenta con exceso de velocidad y llantas con poco aire o gastadas.",null],
+["N","You come to a flooded road. You should:","Turn around and find another way",["Drive through slowly","Drive through quickly","Follow the car in front of you"],"No se sabe la profundidad ni la corriente.",null],
+["N","After driving through deep water, your brakes are wet. You should:","Drive slowly in low gear and apply the brakes lightly to dry them",["Brake hard several times at high speed","Turn off the engine","Drive faster to dry them"],"Probar suave y secarlos manejando despacio.",null],
+["N","An animal suddenly runs in front of your car. You should:","Brake, but do not swerve into oncoming traffic or off the road",["Swerve hard to avoid it","Speed up","Close your eyes and brake"],"Esquivar puede causar un choque peor.",null],
+["N","Crashes with deer happen most often in:","October through December",["March through May","June through August","January and February"],"Y más al amanecer y atardecer.",null],
+["N","If your car starts to skid, you should:","Take your foot off the gas and steer in the direction you want to go",["Brake hard","Steer the opposite way","Accelerate"],"No frenar si se puede.",null],
+["N","In an emergency stop with anti-lock brakes (ABS), you should:","Press hard on the brake, hold it and steer",["Pump the brakes","Use only the parking brake","Shift into neutral"],"Bombear apaga el ABS.",null],
+["N","In an emergency stop without ABS, if the wheels lock you should:","Pump the brakes",["Hold the brake down hard","Use the parking brake only","Turn off the engine"],"Frenos convencionales = bombear.",null],
+["N","Your brakes fail (no ABS). Your first step is to:","Pump the brake pedal hard and fast",["Turn off the engine","Pull the parking brake quickly and hard","Jump out of the car"],"Luego bajar marcha y usar el freno de mano despacio.",null],
+["N","Your gas pedal is stuck. With an automatic transmission you should:","Shift into neutral",["Turn off the engine right away","Pump the gas pedal","Shift into park"],"No apagues el motor salvo que nada funcione: perdés la dirección.",null],
+["N","If a tire blows out, you should:","Take your foot off the gas, avoid braking and concentrate on steering",["Brake hard immediately","Speed up to keep control","Turn sharply to the shoulder"],"Frenar suave solo cuando tengas el control.",null],
+["N","If your right wheels go off the pavement, you should:","Take your foot off the gas, hold the wheel firmly and steer straight",["Brake hard and turn back quickly","Speed up","Turn off the engine"],"Frenar suave y volver despacio cuando esté libre.",null],
+["N","A vehicle is coming toward you in your lane. You should:","Sound your horn, flash your lights, brake and steer to the side of the road",["Steer into the oncoming lane","Stop in your lane","Speed up"],"Nunca al carril contrario.",null],
+["N","If a crash cannot be avoided, it is better to:","Hit something soft, like bushes, than something solid",["Hit a vehicle head-on","Swerve into oncoming traffic","Hit a tree"],"Mejor salirte de la vía que chocar de frente.",null],
+["N","After going into the water, a car usually floats for:","30 to 60 seconds",["5 minutes","5 seconds","10 minutes"],"Salir antes de llamar al 911.",null],
+["N","Your car breaks down on the highway. You should:","Move it completely off the road and turn on your hazard lights",["Leave it in the lane and walk for help","Stand behind the car","Turn off all lights"],"Que se vea a 200 pies; pasajeros salen por el lado lejos del tráfico.",null],
+["N","Where do most crashes happen?","At intersections",["On straight highways","In parking lots","On bridges"],"Extremá la precaución en intersecciones.",null],
+["N","The greatest danger on limited access highways is:","Rear-end collisions",["Head-on collisions","Animals","Pedestrians"],"Por ir pegado al de adelante.",null],
+["N","You are stopped by a police officer at night. You should:","Turn on your interior light and keep your hands visible",["Get out and walk to the police car","Search for your documents right away","Turn off all lights"],"Quedate en el carro y esperá instrucciones antes de buscar documentos.",null],
+["N","On a long trip, you should take a break every:","100 miles or 2 hours",["50 miles or 1 hour","300 miles or 5 hours","Only when you feel sleepy"],"El sueño es tan peligroso como el alcohol.",null],
+["N","Another driver is threatening you. You should:","Stay calm, avoid eye contact and let them pass",["Make a gesture back","Speed up","Brake suddenly"],"Si necesitás ayuda: *FHP (*347) o 911.",null],
+["N","A vehicle with only one headlight is coming toward you at night. You should:","Drive as far to the right as you can",["Flash your high beams","Move to the center","Speed up"],"Puede ser un carro con un faro dañado.",null],
+["N","After leaving a brightly lit area at night, you should:","Drive slowly until your eyes adjust",["Turn on your high beams immediately","Speed up","Close one eye"],"Los ojos tardan en adaptarse a la oscuridad.",null],
+
+["L","For drivers 21 and older, the legal blood alcohol limit is:",".08",[".02",".05",".10"],"Adultos .08; menores de 21, .02 (tolerancia cero).",null],
+["L","A driver under 21 with a blood alcohol level of .02 or higher will have the license suspended for:","6 months",["30 days","1 year","2 years"],"Con .05 además va a un curso de abuso de sustancias.",null],
+["L","If you refuse a breath, blood or urine test for the first time, your license is suspended for:","1 year",["6 months","18 months","90 days"],"Segunda negativa: 18 meses y delito menor de 1.er grado.",null],
+["L","A second refusal to take a breath, blood or urine test results in:","An 18-month suspension and a first-degree misdemeanor",["A warning","A 30-day suspension","A $50 fine only"],"1.ª negativa: 1 año. 2.ª: 18 meses + delito menor.",null],
+["L","After drinking alcohol, what is affected first?","Judgment",["Vision","Hearing","Coordination"],"Lo primero es el juicio.",null],
+["L","A DUI conviction stays on your driving record for:","75 years",["5 years","10 years","25 years"],"75 años.",null],
+["L","For a first DUI conviction, your license is revoked for at least:","180 days",["30 days","90 days","5 years"],"Además multa de $500–1,000, 50 h de servicio comunitario y 12 h de escuela DUI.",null],
+["L","Taking an allergy or cold medicine with one drink can:","Have the effect of several drinks",["Cancel the effect of alcohol","Make you more alert","Have no effect"],"Mezclar multiplica los efectos.",null],
+["L","You can be charged with DUI for driving under the influence of:","Alcohol, illegal drugs, or prescription or over-the-counter medicines",["Only alcohol","Only illegal drugs","Only alcohol over .15"],"Cualquier sustancia que te afecte.",null],
+["L","By signing your driver license, you agree to:","Take a breath, blood or urine test if an officer asks",["Never drive at night","Keep your car insured for 10 years","Take a driving test every year"],"Ley de consentimiento implícito (implied consent).",null],
+["L","Florida law requires safety belts for:","The driver, all front-seat passengers and all passengers under 18",["Only the driver","Only front-seat passengers","Only children under 6"],"Conductor, todos los de adelante y todos los menores de 18.",null],
+["L","Children under age 4 must ride in:","A child safety seat",["A booster seat or regular belt","The front seat with a belt","Any seat with a lap belt"],"4 y 5 años: car seat o booster.",null],
+["L","Children ages 4 and 5 must ride in:","A child safety seat or a booster seat",["A regular safety belt only","The front seat","No restraint is required"],"Menores de 4: car seat.",null],
+["L","A 15-year-old passenger is not wearing a safety belt. Who gets the ticket?","The driver",["The passenger","The passenger's parents","No one"],"Pasajero menor de 18 = multa al conductor; 18+ = al pasajero.",null],
+["L","It is illegal to leave a child under 6 alone in a car:","If the engine is running, or the child's health is in danger",["Only at night","Only for more than 1 hour","It is never illegal"],"Nunca dejes solo a un niño en el carro.",null],
+["L","Texting while driving in Florida is:","Illegal",["Legal at red lights","Legal under 25 MPH","Legal on highways"],"3 puntos (+3 en zona escolar).",null],
+["L","Holding a phone while driving is illegal in:","School zones, school crossings and work zones",["Parking lots","Toll plazas","Residential streets only"],"Uso en la mano en esas zonas = 3 puntos.",null],
+["L","Wearing headphones while driving is:","Not allowed",["Allowed in both ears","Allowed on highways","Allowed at night"],"El conductor no puede usar audífonos.",null],
+["L","The three types of distraction are:","Visual, manual and cognitive",["Visual, audio and verbal","Physical, mental and emotional","Phone, radio and passengers"],"Textear combina las tres.",null],
+["L","Leaving the scene of a crash that caused a death is:","A first-degree felony with at least 4 years in prison",["A traffic ticket","A second-degree misdemeanor","A $500 fine"],"Además pérdida de licencia mínimo 3 años.",null],
+["L","A crash caused only property damage and police did not make a report. You must report it to FLHSMV within:","10 days",["24 hours","30 days","5 days"],"Reporte escrito en 10 días.",null],
+["L","You hit a parked car and cannot find the owner. You must:","Leave a note with your name, contact information and plate number, and notify police",["Leave, since no one was hurt","Wait 24 hours","Call only your insurance company"],"Nota con nombre, contacto y placa, y avisar a la policía.",null],
+["L","You have a minor crash and your car is blocking traffic. You must:","Move it or have it moved out of the way",["Leave it until police arrive","Leave it and walk away","Turn off your lights"],"Si estorba, hay que moverlo.",null],
+["L","To treat a crash victim for shock, you should:","Keep them lying flat with legs raised and covered, and give them nothing to drink",["Give them water","Make them walk","Sit them up"],"Calma, acostado, piernas elevadas, abrigado, vía aérea abierta.",null],
+["L","A crash victim may have a neck or spinal injury. You should:","Not move them unless they are in danger",["Help them sit up","Remove their helmet","Walk them to your car"],"Tampoco quitar el casco a un motociclista.",null],
+["L","Speeding 15 MPH or less over the limit adds how many points?","3",["2","4","6"],"16 MPH o más = 4 puntos.",null],
+["L","Running a red light or ignoring a traffic sign adds how many points?","4",["2","3","6"],"Violar semáforo o señal = 4 puntos.",null],
+["L","Getting 12 points within 12 months suspends your license for:","30 days",["3 months","6 months","1 year"],"18 en 18 meses = 3 meses; 24 en 36 = 1 año.",null],
+["L","Getting 24 points within 36 months suspends your license for:","1 year",["30 days","3 months","5 years"],"24 en 36 meses = 1 año.",null],
+["L","Florida's No-Fault Law requires at least:","$10,000 Personal Injury Protection (PIP) and $10,000 Property Damage Liability (PDL)",["$20,000 PIP only","$50,000 bodily injury","No insurance"],"PIP cubre tus lesiones; PDL, daños a la propiedad ajena.",null],
+["L","When driving, you must carry:","Your driver license, plus the vehicle registration and proof of insurance",["Only your passport","Only the title of the car","Nothing, if you are in your own city"],"Licencia, registro y prueba de seguro.",null],
+["L","You move to a new address. You must update your driver license within:","30 days",["10 days","60 days","1 year"],"30 días.",null],
+["L","Being found guilty of racing on the highway leads to:","Revocation of your driver license",["A warning","A $50 fine only","Two points"],"Más curso Basic Driver Improvement.",null],
+["L","Why might someone choose a Basic Driver Improvement course after a ticket?","To avoid getting points on their record",["To get a commercial license","To skip the vision test","To drive without insurance"],"Y 18 % de descuento en la multa.",null],
+["L","The Class E Knowledge Exam has 50 questions. To pass you need:","40 correct answers (80%)",["35 correct answers","45 correct answers","30 correct answers"],"40 de 50.",null],
+["L","Air bags:","Do not replace safety belts",["Replace safety belts","Make car seats unnecessary","Only work at high speeds"],"La bolsa de aire funciona junto con el cinturón.",null]
+];
+const Q = RAW.map((r, i) => ({ id: r[0] + i, t: r[0], q: r[1], a: r[2], w: r[3], e: r[4], s: r[5] }));
+const QBY = Object.fromEntries(Q.map(x => [x.id, x]));
+
+/* ---------- Vocabulary (EN -> ES) ---------- */
+const VOC = [
+["right-of-way","derecho de paso"],["yield","ceder el paso"],["merge","incorporarse"],["merging","incorporarse"],["lane","carril"],["lanes","carriles"],
+["shoulder","orilla de la vía"],["curb","bordillo"],["crosswalk","paso peatonal"],["intersection","intersección"],["pedestrian","peatón"],["pedestrians","peatones"],
+["bicyclist","ciclista"],["bicyclists","ciclistas"],["oncoming","que viene de frente"],["steer","dirigir con el volante"],["skid","derrapar"],
+["hydroplaning","hidroplaneo"],["blows out","se revienta"],["brakes","frenos"],["pump the brakes","bombear el freno"],["headlights","faros"],
+["high beams","luces altas"],["high beam","luces altas"],["low beams","luces bajas"],["low beam","luces bajas"],["hazard lights","luces de emergencia"],
+["windshield wipers","limpiaparabrisas"],["driveway","entrada de garaje"],["median","mediana"],["divided","dividida"],["railroad crossing","cruce de tren"],
+["tracks","vías del tren"],["gate","barrera"],["school bus","bus escolar"],["crossing guard","guardia de cruce escolar"],["funeral procession","cortejo fúnebre"],
+["tow truck","grúa"],["fire hydrant","hidrante"],["uphill","en subida"],["downhill","en bajada"],["blind spots","puntos ciegos"],["rear-view mirror","retrovisor"],
+["following distance","distancia de seguimiento"],["posted","señalizado"],["unpaved","sin pavimentar"],["paved","pavimentada"],["pavement","pavimento"],
+["slippery","resbaloso"],["flooded","inundada"],["roundabout","rotonda"],["counterclockwise","contra las agujas del reloj"],["clockwise","a favor de las agujas del reloj"],
+["deer","venados"],["crash","choque"],["injury","lesión"],["felony","delito grave"],["misdemeanor","delito menor"],["safety belts","cinturones"],["safety belt","cinturón"],
+["booster seat","asiento elevador"],["flashing","intermitente"],["steady","fija"],["approaching","acercándose"],["proceed","avanzar"],["caution","precaución"],
+["passing","rebasar"],["pass","rebasar"],["overtake","rebasar"],["hazards","peligros"],["hazard","peligro"],["sidewalk","acera"],["stop line","línea de alto"],
+["license plate","placa"],["plate number","número de placa"],["ticket","multa"],["suspended","suspendida"],["revocation","revocación"],["revoked","revocada"],
+["bent","doblado"],["extended","extendido"],["acceleration lane","carril de aceleración"],["ramp","rampa"],["exit","salida"],["work zone","zona de trabajo"],
+["work zones","zonas de trabajo"],["barricades","barricadas"],["wide","amplio"],["truck","camión"],["trucks","camiones"],["motorcycle","moto"],["reflectors","reflectores"],
+["edge","borde"],["swerve","volantear bruscamente"],["parking brake","freno de mano"],["gear","marcha"],["stalls","se apaga"],["rail","riel"],["sign","señal"],
+["signal","señal / semáforo"],["arrow","flecha"],["U-turn","vuelta en U"],["three-point turn","vuelta en 3 puntos"],["refuse","negarse"],["blood alcohol","alcohol en sangre"],
+["impact","impacto"],["braking distance","distancia de frenado"],["stopping distance","distancia total de parada"],["tailgate","ir pegado"],["closely","muy cerca"],
+["fog","niebla"],["glare","encandilamiento"],["blowout","reventón"],["unattended","sin supervisión"],["officer","oficial de policía"],["toll","peaje"],["warn","advertir"],
+["warning","advertencia"],["regulatory","regulatoria"],["guide","guía"],["lodging","alojamiento"],["dim","bajar las luces"],["registration","registro del vehículo"],
+["proof of insurance","prueba de seguro"],["points","puntos"],["fine","multa"]
+];
+const VOCMAP = new Map(VOC.map(([en, es]) => [en.toLowerCase(), es]));
+const VOC_RE = new RegExp("\\b(" + VOC.map(v => v[0]).sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "gi");
+
+/* ---------- Flashcard decks ---------- */
+const DECKS = {
+  num: { name: "Números", cards: [
+    ["Límite en zona escolar","20 MPH"],["Zona residencial o comercial","30 MPH"],["Calles y carreteras","55 MPH"],["Autopista (acceso limitado)","70 MPH · mínimo 50"],
+    ["Distancia de seguimiento","4 segundos (detrás de moto: más de 4)"],["Señalizar antes de girar","100 pies"],["Al rebasar, volver antes de quedar a… del que viene","200 pies"],
+    ["No rebasar cerca de puente, túnel, tren o intersección","100 pies"],["Curva o colina: rebasar solo si ves","500 pies"],["Luces bajas: vehículo de frente","500 pies"],
+    ["Luces bajas: vehículo adelante","300 pies"],["Iluminan las luces altas / bajas","450 pies / 150 pies"],["Detrás de bomberos en emergencia","No a menos de 500 pies"],
+    ["Camión siguiendo a otro camión","300 pies"],["Distancia al bordillo al estacionar","Máximo 12 pulgadas"],["No estacionar: hidrante","15 pies"],
+    ["No estacionar: intersección o estación de bomberos","20 pies"],["No estacionar: STOP, semáforo, buzón rural","30 pies"],["No estacionar: cruce de tren","50 pies"],
+    ["Parar ante el tren","Entre 15 y 50 pies del riel"],["Tren tras luces intermitentes","Mínimo 20 segundos"],["Espacio al rebasar a un ciclista","3 pies"],
+    ["Mediana para no parar ante bus escolar (sentido contrario)","5 pies sin pavimentar o barrera elevada"],["Move Over si no podés cambiarte","20 MPH bajo el límite (5 MPH si el límite es 20 o menos)"],
+    ["Parada total a 50 MPH","268 pies (frenado 158)"],["Doble / triple de velocidad","Impacto ×4 / ×9"],["Alcohol: adulto / menor de 21",".08 / .02"],
+    ["Negarse a la prueba: 1.ª / 2.ª vez","1 año / 18 meses"],["DUI en el récord","75 años"],["Seguro mínimo","$10,000 PIP + $10,000 PDL"],
+    ["12 puntos en 12 meses","30 días de suspensión"],["18 en 18 meses / 24 en 36 meses","3 meses / 1 año"],["Exceso de 15 MPH o menos / 16 o más","3 / 4 puntos"],
+    ["Reporte de choque sin policía","10 días"],["Carro en el agua flota","30–60 segundos"],["Sillas de niños","Menores de 4: car seat · 4 y 5: car seat o booster"],
+    ["Casco en bici / casco en moto","Menores de 16 / opcional con 21+ y $10,000 de seguro médico"],["Examen teórico","50 preguntas · 40 para pasar"],["Visión sin referencia","20/40 en cada ojo"],
+    ["Cambio de dirección","Nueva licencia en 30 días"],["Descanso en viajes largos","Cada 100 millas o 2 horas"]
+  ]},
+  voc: { name: "Inglés → español", cards: [
+    ["Yield","Ceder el paso"],["Right-of-way","Derecho de paso"],["Merge","Incorporarse al tráfico"],["Lane","Carril"],["Shoulder","Orilla / hombro de la vía"],
+    ["Curb","Bordillo"],["Crosswalk","Paso peatonal"],["Oncoming traffic","Tráfico que viene de frente"],["Tailgating","Ir pegado al de adelante"],["Overtake / pass","Rebasar"],
+    ["Blind spot","Punto ciego"],["Steer","Dirigir con el volante"],["Skid","Derrape"],["Hydroplaning","Hidroplaneo"],["Tire blowout","Reventón de llanta"],
+    ["Pump the brakes","Bombear el freno"],["High beams / low beams","Luces altas / luces bajas"],["Hazard lights","Luces de emergencia"],["Windshield wipers","Limpiaparabrisas"],
+    ["Driveway","Entrada de garaje"],["Median","Mediana, camellón"],["Divided highway","Carretera dividida"],["Railroad crossing","Cruce de tren"],
+    ["Crossing guard","Guardia de cruce escolar"],["Funeral procession","Cortejo fúnebre"],["Tow truck","Grúa"],["Fire hydrant","Hidrante"],["Uphill / downhill","En subida / en bajada"],
+    ["Parking brake","Freno de mano"],["Unpaved road","Vía sin pavimentar"],["Flooded road","Calle inundada"],["Roundabout","Rotonda"],["Counterclockwise","Contra las agujas del reloj"],
+    ["Flashing / steady light","Luz intermitente / fija"],["Proceed with caution","Avanzar con precaución"],["Stop line","Línea de alto"],["Acceleration lane","Carril de aceleración"],
+    ["Work zone","Zona de trabajo"],["Felony / misdemeanor","Delito grave / delito menor"],["Suspended / revoked","Suspendida / revocada"],["Ticket / citation","Multa"],
+    ["Unattended vehicle","Vehículo sin nadie adentro"],["Proof of insurance","Prueba de seguro"],["Vehicle registration","Registro del vehículo"],["Dim your headlights","Bajar las luces"]
+  ]},
+  sig: { name: "Señales y colores", cards: [
+    ["sign:stop","STOP: alto total"],["sign:yield","YIELD: ceder el paso"],["sign:pennant","Zona de no rebasar (va a la izquierda)"],["sign:school","Escuela o cruce escolar"],
+    ["sign:rr","Cruce de tren adelante"],["sign:crossbuck","Cruce de tren: ceder al tren"],["sign:wrongway","Sentido contrario: da la vuelta"],["sign:donotenter","No entrar"],
+    ["sign:diamond","Advertencia: curva adelante"],["sign:speed","Regulatoria: límite de velocidad"],["sign:nouturn","Prohibido la vuelta en U"],
+    ["color:#E8710A","Naranja: obras y mantenimiento"],["color:#F2BF00","Amarillo: advertencia general"],["color:#C6E020","Amarillo-verde fluorescente: escuela, peatones, bicis"],
+    ["color:#C8102E","Rojo: alto, ceda, no entrar, sentido contrario"],["color:#0D6B42","Verde: guía, direcciones y distancias"],["color:#1F4E9C","Azul: servicios y parqueo de discapacitados"],
+    ["color:#6B4A2B","Café: parques, recreación e historia"],["color:#FFFFFF","Blanco y negro: regulatoria (reglas y límites)"]
+  ]}
+};
+
+/* ---------- Sign drawings ---------- */
+function signSVG(k) {
+  const T = (x, y, s, txt, fill, w) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w || 800}" fill="${fill}" text-anchor="middle" font-family="Overpass, Arial, sans-serif">${txt}</text>`;
+  const open = `<svg viewBox="0 0 120 120" role="img" aria-label="Señal de tránsito">`;
+  switch (k) {
+    case "stop": return open + `<polygon points="37,4 83,4 116,37 116,83 83,116 37,116 4,83 4,37" fill="#C8102E"/><polygon points="39,9 81,9 111,39 111,81 81,111 39,111 9,81 9,39" fill="none" stroke="#FFFFFF" stroke-width="3"/>` + T(60, 71, 30, "STOP", "#FFFFFF") + `</svg>`;
+    case "yield": return open + `<polygon points="8,12 112,12 60,108" fill="#FFFFFF" stroke="#C8102E" stroke-width="14" stroke-linejoin="round"/>` + T(60, 46, 15, "YIELD", "#C8102E") + `</svg>`;
+    case "pennant": return open + `<polygon points="6,20 114,60 6,100" fill="#F2BF00" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>` + T(34, 52, 11, "NO", "#111111") + T(34, 64, 11, "PASSING", "#111111") + T(34, 76, 11, "ZONE", "#111111") + `</svg>`;
+    case "school": return open + `<polygon points="60,6 114,48 114,114 6,114 6,48" fill="#C6E020" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="56" r="7" fill="#111111"/><circle cx="74" cy="62" r="6" fill="#111111"/><path d="M41 66 h14 l3 26 h-6 l-2 -14 l-2 14 h-6 z M68 71 h12 l2 21 h-5 l-2 -11 l-2 11 h-5 z" fill="#111111"/>` + T(60, 108, 12, "SCHOOL", "#111111") + `</svg>`;
+    case "rr": return open + `<circle cx="60" cy="60" r="54" fill="#F2BF00" stroke="#111111" stroke-width="3"/><line x1="26" y1="26" x2="94" y2="94" stroke="#111111" stroke-width="7"/><line x1="94" y1="26" x2="26" y2="94" stroke="#111111" stroke-width="7"/>` + T(32, 69, 22, "R", "#111111") + T(88, 69, 22, "R", "#111111") + `</svg>`;
+    case "crossbuck": return open + `<g transform="rotate(35 60 60)"><rect x="2" y="49" width="116" height="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>` + T(60, 64, 11, "RAILROAD", "#111111") + `</g><g transform="rotate(-35 60 60)"><rect x="2" y="49" width="116" height="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>` + T(60, 64, 11, "CROSSING", "#111111") + `</g></svg>`;
+    case "wrongway": return open + `<rect x="6" y="28" width="108" height="64" rx="4" fill="#C8102E"/><rect x="10" y="32" width="100" height="56" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>` + T(60, 57, 20, "WRONG", "#FFFFFF") + T(60, 81, 20, "WAY", "#FFFFFF") + `</svg>`;
+    case "donotenter": return open + `<rect x="4" y="4" width="112" height="112" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="#C8102E"/><rect x="20" y="52" width="80" height="16" fill="#FFFFFF"/>` + T(60, 40, 13, "DO NOT", "#FFFFFF") + T(60, 92, 13, "ENTER", "#FFFFFF") + `</svg>`;
+    case "diamond": return open + `<polygon points="60,4 116,60 60,116 4,60" fill="#F2BF00" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><path d="M50 90 V64 Q50 44 70 42 V32 L88 48 L70 64 V54 Q62 56 62 66 V90 Z" fill="#111111"/></svg>`;
+    case "speed": return open + `<rect x="20" y="4" width="80" height="112" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="3"/><rect x="25" y="9" width="70" height="102" rx="3" fill="none" stroke="#111111" stroke-width="1.5"/>` + T(60, 34, 15, "SPEED", "#111111") + T(60, 52, 15, "LIMIT", "#111111") + T(60, 98, 40, "30", "#111111") + `</svg>`;
+    case "nouturn": return open + `<rect x="6" y="6" width="108" height="108" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="3"/><path d="M44 96 V58 Q44 34 64 34 Q84 34 84 58 V66 H94 L78 86 L62 66 H72 V58 Q72 46 64 46 Q56 46 56 58 V96 Z" fill="#111111"/><circle cx="60" cy="60" r="44" fill="none" stroke="#C8102E" stroke-width="8"/><line x1="29" y1="91" x2="91" y2="29" stroke="#C8102E" stroke-width="8"/></svg>`;
+  }
+  return "";
+}
+
+/* ---------- Storage (per-viewer convenience only) ---------- */
+const KEY = "repasoClaseE.gh.v1";
+const DEFAULT = () => ({ stats: {}, wrong: {}, sims: [], plan: {}, known: {}, vocab: true, instant: false });
+let S = DEFAULT();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(DEFAULT(), JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+/* ---------- Helpers ---------- */
+const $ = (sel, el) => (el || document).querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function h(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function gloss(text) {
+  const found = new Map();
+  const html = esc(text).replace(VOC_RE, m => { const es = VOCMAP.get(m.toLowerCase()); if (!es) return m; found.set(m.toLowerCase(), es); return `<span class="term">${m}</span>`; });
+  return { html, terms: [...found.entries()] };
+}
+function record(q, ok) {
+  const st = S.stats[q.id] || { c: 0, w: 0 };
+  if (ok) { st.c++; delete S.wrong[q.id]; } else { st.w++; S.wrong[q.id] = 1; }
+  S.stats[q.id] = st; save(); updateBadge();
+}
+function topicAcc(t) {
+  let c = 0, w = 0;
+  for (const q of Q) { if (t && q.t !== t) continue; const st = S.stats[q.id]; if (st) { c += st.c; w += st.w; } }
+  return c + w ? { pct: Math.round(100 * c / (c + w)), n: c + w } : null;
+}
+function updateBadge() { const n = Object.keys(S.wrong).length; const b = $("#errBadge"); b.textContent = n; b.hidden = n === 0; }
+function levelClass(p) { return p >= 85 ? "ok" : p >= 70 ? "mid" : "bad"; }
+
+/* ---------- Question card ---------- */
+function questionCard(q, opts) {
+  opts = opts || {};
+  const order = q._order || (q._order = shuffle([q.a, ...q.w]));
+  const g = gloss(q.q);
+  const el = h(`<div class="qcard">
+    <div class="qmeta"><span class="qtopic">${esc(TOPICS[q.t])}</span>${opts.meta || ""}</div>
+    ${q.s ? `<div class="qsign">${signSVG(q.s)}</div>` : ""}
+    <p class="qtext">${S.vocab ? g.html : esc(q.q)}</p>
+    ${S.vocab && g.terms.length ? `<p class="vocab">${g.terms.map(([en, es]) => `<b>${esc(en)}</b> = ${esc(es)}`).join(" · ")}</p>` : ""}
+    <div class="opts" role="group" aria-label="Opciones">${order.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="fb"></div>
+  </div>`);
+  const btns = [...el.querySelectorAll(".opt")];
+  function reveal(pickIdx) {
+    btns.forEach((b, i) => { b.disabled = true; if (order[i] === q.a) b.classList.add("right"); else if (i === pickIdx) b.classList.add("wrong"); });
+    const ok = order[pickIdx] === q.a;
+    $(".fb", el).innerHTML = `<p class="explain ${ok ? "" : "bad"}"><strong>${ok ? "Correcto." : "Respuesta: " + esc(q.a)}</strong>${esc(q.e)}</p>`;
+  }
+  function pick(i) {
+    if (btns[i].disabled) return;
+    const ok = order[i] === q.a;
+    if (opts.instant) reveal(i);
+    else { btns.forEach(b => { b.disabled = true; }); btns[i].classList.add("picked"); }
+    record(q, ok);
+    if (opts.onPick) opts.onPick(ok, order[i]);
+  }
+  btns.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+  if (opts.prePick != null) { const i = order.indexOf(opts.prePick); btns.forEach(b => { b.disabled = true; }); if (opts.instant) reveal(i); else btns[i].classList.add("picked"); }
+  el._pick = pick;
+  return el;
+}
+
+/* ---------- Views ---------- */
+const view = $("#view");
+let keyHandler = null;
+const VIEWS = { inicio: renderHome, simulacro: renderSim, practica: renderPractice, tarjetas: renderCards, errores: renderErrors };
+
+function route() {
+  let v = (location.hash || "#inicio").slice(1);
+  if (!VIEWS[v]) v = "inicio";
+  document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === v ? "page" : "false"));
+  keyHandler = null;
+  view.innerHTML = "";
+  VIEWS[v]();
+}
+
+function settingsRow() {
+  const el = h(`<div class="row">
+    <label class="toggle"><input type="checkbox" id="vocabToggle" ${S.vocab ? "checked" : ""}> Ayuda de vocabulario (inglés → español)</label>
+  </div>`);
+  $("#vocabToggle", el).addEventListener("change", e => { S.vocab = e.target.checked; save(); route(); });
+  return el;
+}
+
+/* Home */
+const PLAN = [
+  ["Hacé un simulacro de 50 para ver dónde estás.", "simulacro", "20 min"],
+  ["Pasá las tarjetas de Números hasta que no quede ninguna.", "tarjetas", "25 min"],
+  ["Práctica por tema en los 3 temas con barra roja o amarilla.", "practica", "45 min"],
+  ["Pasá las tarjetas de Inglés → español y de Señales.", "tarjetas", "20 min"],
+  ["Repasá Mis errores hasta dejar la lista en cero.", "errores", "20 min"],
+  ["Segundo simulacro, sin ayuda de vocabulario. Meta: 45 de 50.", "simulacro", "20 min"],
+  ["Dormí bien. El día del examen, un último simulacro rápido.", null, ""]
+];
+function renderHome() {
+  const last = S.sims[S.sims.length - 1];
+  const best = S.sims.reduce((m, s) => Math.max(m, s.score), 0);
+  let verdict;
+  if (!last) verdict = `<span class="pill neutral">Sin simulacro todavía</span><p class="lead">Empezá con un simulacro de 50 preguntas: te dice qué temas repasar primero.</p>`;
+  else if (last.score >= 45) verdict = `<span class="pill ok">Vas muy bien</span><p class="lead">Con ${last.score} de 50 tenés margen. Seguí repasando tus errores para no bajar.</p>`;
+  else if (last.score >= 40) verdict = `<span class="pill ok">Pasarías</span><p class="lead">Aprobás con ${last.score}, pero con poco margen. Apuntá a 45 de 50 antes del examen.</p>`;
+  else verdict = `<span class="pill bad">Todavía no</span><p class="lead">Te faltan ${40 - last.score} para pasar. Repasá los temas en rojo y hacé otro simulacro.</p>`;
+
+  const status = h(`<section class="panel">
+    <div class="status">
+      <div class="score-plate"><span class="big">${last ? last.score : "—"}</span><span class="small">de 50</span></div>
+      <div style="display:grid;gap:8px;min-width:0">
+        <p class="eyebrow">Último simulacro${best ? ` · mejor: <span class="num">${best}</span>` : ""}</p>
+        ${verdict}
+        <div class="row"><a class="btn green" href="#simulacro" style="text-decoration:none">${last ? "Otro simulacro" : "Empezar simulacro"}</a><a class="btn ghost" href="#practica" style="text-decoration:none">Práctica por tema</a></div>
+      </div>
+    </div>
+  </section>`);
+  view.append(status);
+
+  const plan = h(`<section class="panel"><h2>Plan de estudio</h2><p class="lead">Unas 3 horas en total. Marcá cada paso al terminarlo.</p><ul class="plan"></ul></section>`);
+  const ul = $(".plan", plan);
+  PLAN.forEach(([txt, link, time], i) => {
+    const li = h(`<li class="${S.plan[i] ? "done" : ""}"><input type="checkbox" id="plan${i}" ${S.plan[i] ? "checked" : ""}><label for="plan${i}">${esc(txt)}${link ? ` <a href="#${link}">Ir</a>` : ""}</label><span class="time">${time}</span></li>`);
+    $("input", li).addEventListener("change", e => { S.plan[i] = e.target.checked; save(); li.classList.toggle("done", e.target.checked); });
+    ul.append(li);
+  });
+  view.append(plan);
+
+  const bars = h(`<section class="panel"><h2>Tus temas</h2><p class="lead">Aciertos por tema según lo que respondiste. Los más bajos van primero.</p><div class="bars"></div></section>`);
+  const rows = Object.keys(TOPICS).map(t => ({ t, a: topicAcc(t) })).sort((x, y) => (x.a ? x.a.pct : 101) - (y.a ? y.a.pct : 101));
+  const wrapB = $(".bars", bars);
+  rows.forEach(({ t, a }) => {
+    wrapB.append(h(`<div class="bar"><span class="name">${esc(TOPICS[t])} <span class="small">(${Q.filter(q => q.t === t).length} preg.)</span></span><span class="pct">${a ? a.pct + "%" : "—"}</span><div class="track"><div class="fill ${a ? levelClass(a.pct) : ""}" style="width:${a ? a.pct : 0}%"></div></div></div>`));
+  });
+  view.append(bars);
+
+  const quick = h(`<section class="panel"><p class="eyebrow">Pregunta rápida</p><div class="qslot"></div><div class="row"><button class="btn ghost" type="button" id="quickNext">Otra pregunta</button></div></section>`);
+  function loadQuick() { const q = Q[Math.floor(Math.random() * Q.length)]; q._order = null; const c = questionCard(q, { instant: true }); $(".qslot", quick).replaceChildren(c); }
+  $("#quickNext", quick).addEventListener("click", loadQuick);
+  loadQuick();
+  view.append(quick);
+
+  view.append(h(`<section class="note">
+    <h3>Para el día del examen</h3>
+    <ul>
+      <li>El examen es <b>solo en inglés</b>, sin intérprete. Practicá con la ayuda de vocabulario apagada al menos una vez.</li>
+      <li>Si tenés licencia de otro país, llevala: si la presentás, normalmente no te piden el curso TLSAE.</li>
+      <li>Llevá los documentos que pide FLHSMV (identificación, número de Seguro Social o identificación secundaria, y 2 comprobantes de domicilio en Florida). Revisalos en flhsmv.gov/WhatToBring.</li>
+      <li>Leé cada pregunta completa: muchas trampas están en una sola palabra (<i>always</i>, <i>only</i>, <i>never</i>).</li>
+    </ul>
+  </section>`));
+
+  const reset = h(`<div class="row"><button class="btn ghost" type="button" id="resetBtn">Borrar mi progreso</button><span id="resetConfirm" hidden><span class="danger">¿Seguro?</span> <button class="btn" type="button" id="resetYes">Sí, borrar</button> <button class="btn ghost" type="button" id="resetNo">No</button></span></div>`);
+  $("#resetBtn", reset).addEventListener("click", () => { $("#resetConfirm", reset).hidden = false; });
+  $("#resetNo", reset).addEventListener("click", () => { $("#resetConfirm", reset).hidden = true; });
+  $("#resetYes", reset).addEventListener("click", () => { S = DEFAULT(); save(); SIM = null; updateBadge(); route(); });
+  view.append(reset);
+}
+
+/* Simulacro */
+let SIM = null;
+function buildSim() {
+  const by = {}; Q.forEach(q => { (by[q.t] = by[q.t] || []).push(q); });
+  const keys = Object.keys(by);
+  const quota = {}; let sum = 0;
+  keys.forEach(t => { quota[t] = Math.max(3, Math.round(50 * by[t].length / Q.length)); sum += quota[t]; });
+  while (sum > 50) { const t = keys.reduce((a, b) => quota[a] >= quota[b] ? a : b); quota[t]--; sum--; }
+  while (sum < 50) { const t = keys.reduce((a, b) => (by[a].length - quota[a]) >= (by[b].length - quota[b]) ? a : b); quota[t]++; sum++; }
+  let picked = [];
+  keys.forEach(t => { picked = picked.concat(shuffle(by[t]).slice(0, quota[t])); });
+  picked = shuffle(picked).map(q => { q._order = null; return q; });
+  return { qs: picked, i: 0, answers: new Array(picked.length).fill(null), instant: S.instant, done: false, start: Date.now() };
+}
+function renderSim() {
+  if (!SIM) return simIntro();
+  if (SIM.done) return simResult();
+  const q = SIM.qs[SIM.i];
+  const answered = SIM.answers[SIM.i] != null;
+  const correctSoFar = SIM.answers.filter((a, i) => a != null && a.ok).length;
+  const doneCount = SIM.answers.filter(a => a != null).length;
+  const panel = h(`<section class="panel">
+    <div class="progress"><div class="label"><span>Pregunta <span class="num">${SIM.i + 1}</span> de 50</span><span>${SIM.instant ? `Correctas: <span class="num">${correctSoFar}</span>` : `Respondidas: <span class="num">${doneCount}</span>`}</span></div><div class="track"><div class="fill" style="width:${(doneCount / 50) * 100}%"></div></div></div>
+    <div class="qslot"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost" type="button" id="simQuit">Salir</button>
+      <button class="btn green" type="button" id="simNext" ${answered ? "" : "disabled"}>${SIM.i === 49 ? "Ver resultado" : "Siguiente"}</button>
+    </div>
+    <p class="small">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder, <kbd>Enter</kbd> para seguir.</p>
+  </section>`);
+  const card = questionCard(q, {
+    instant: SIM.instant,
+    prePick: answered ? SIM.answers[SIM.i].pick : null,
+    onPick: (ok, pickTxt) => { SIM.answers[SIM.i] = { ok, pick: pickTxt }; $("#simNext", panel).disabled = false; if (!SIM.instant) setTimeout(next, 350); else { const l = $(".label span:last-child", panel); l.innerHTML = `Correctas: <span class="num">${SIM.answers.filter(a => a && a.ok).length}</span>`; } }
+  });
+  $(".qslot", panel).append(card);
+  function next() { if (!SIM || SIM.done || SIM.answers[SIM.i] == null) return; if (SIM.i === 49) { finishSim(); } else { SIM.i++; route(); window.scrollTo({ top: 0 }); } }
+  $("#simNext", panel).addEventListener("click", next);
+  $("#simQuit", panel).addEventListener("click", () => { SIM = null; route(); });
+  keyHandler = e => { if (/^[1-4]$/.test(e.key)) card._pick(+e.key - 1); else if (e.key === "Enter") next(); };
+  view.append(panel);
+}
+function simIntro() {
+  const hist = S.sims.slice(-8).reverse();
+  const panel = h(`<section class="panel">
+    <h2>Simulacro de examen</h2>
+    <p class="lead">50 preguntas al azar de todos los temas, como el examen real. Necesitás 40 correctas.</p>
+    <label class="toggle"><input type="checkbox" id="instantToggle" ${S.instant ? "checked" : ""}> Mostrar la respuesta correcta después de cada pregunta</label>
+    <label class="toggle"><input type="checkbox" id="vocabToggle2" ${S.vocab ? "checked" : ""}> Ayuda de vocabulario (apagala para practicar como el examen real)</label>
+    <div class="row"><button class="btn green" type="button" id="simStart">Empezar simulacro</button></div>
+    ${hist.length ? `<div><p class="eyebrow">Tus simulacros</p><div class="history">${hist.map(s => `<span class="pill ${s.score >= 40 ? "ok" : "bad"}"><span class="num">${s.score}</span>/50 · ${esc(s.when)}</span>`).join("")}</div></div>` : ""}
+  </section>`);
+  $("#instantToggle", panel).addEventListener("change", e => { S.instant = e.target.checked; save(); });
+  $("#vocabToggle2", panel).addEventListener("change", e => { S.vocab = e.target.checked; save(); });
+  $("#simStart", panel).addEventListener("click", () => { SIM = buildSim(); route(); });
+  view.append(panel);
+}
+function finishSim() {
+  SIM.done = true;
+  const score = SIM.answers.filter(a => a && a.ok).length;
+  const d = new Date();
+  S.sims.push({ score, when: d.toLocaleDateString("es", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) });
+  if (S.sims.length > 30) S.sims = S.sims.slice(-30);
+  save(); route(); window.scrollTo({ top: 0 });
+}
+function simResult() {
+  const score = SIM.answers.filter(a => a && a.ok).length;
+  const pass = score >= 40;
+  const mins = Math.max(1, Math.round((Date.now() - SIM.start) / 60000));
+  const perTopic = {};
+  SIM.qs.forEach((q, i) => { const p = perTopic[q.t] = perTopic[q.t] || { c: 0, n: 0 }; p.n++; if (SIM.answers[i] && SIM.answers[i].ok) p.c++; });
+  const wrongs = SIM.qs.map((q, i) => ({ q, a: SIM.answers[i] })).filter(x => !x.a || !x.a.ok);
+  const panel = h(`<section class="panel">
+    <div class="result-head">
+      <div class="score-plate"><span class="big">${score}</span><span class="small">de 50</span></div>
+      <div style="display:grid;gap:8px;min-width:0">
+        <span class="pill ${pass ? "ok" : "bad"}">${pass ? "Aprobado" : "No aprobado"}</span>
+        <p class="lead">${pass ? (score >= 45 ? "Muy bien. Tenés margen para el examen." : "Pasaste, pero con poco margen. Repasá los errores de abajo.") : `Te faltaron ${40 - score}. Repasá los errores de abajo y volvé a intentar.`} Tardaste unos <span class="num">${mins}</span> min.</p>
+        <div class="row"><button class="btn green" type="button" id="again">Nuevo simulacro</button><a class="btn ghost" href="#errores" style="text-decoration:none">Practicar mis errores</a></div>
+      </div>
+    </div>
+    <div class="bars">${Object.keys(TOPICS).filter(t => perTopic[t]).map(t => { const p = perTopic[t]; const pct = Math.round(100 * p.c / p.n); return `<div class="bar"><span class="name">${esc(TOPICS[t])}</span><span class="pct">${p.c}/${p.n}</span><div class="track"><div class="fill ${levelClass(pct)}" style="width:${pct}%"></div></div></div>`; }).join("")}</div>
+  </section>`);
+  $("#again", panel).addEventListener("click", () => { SIM = buildSim(); route(); window.scrollTo({ top: 0 }); });
+  view.append(panel);
+  if (wrongs.length) {
+    const rv = h(`<section class="panel"><h2>Las que fallaste (${wrongs.length})</h2><div class="review"></div></section>`);
+    const box = $(".review", rv);
+    wrongs.forEach(({ q, a }) => box.append(h(`<div class="review-item">${q.s ? `<div class="qsign" style="justify-content:flex-start">${signSVG(q.s).replace("<svg ", '<svg style="width:72px;height:72px" ')}</div>` : ""}<p class="q">${esc(q.q)}</p><p class="ans">✓ ${esc(q.a)}</p>${a ? `<p class="yours">Tu respuesta: ${esc(a.pick)}</p>` : ""}<p class="es">${esc(q.e)}</p></div>`)));
+    view.append(rv);
+  }
+}
+
+/* Práctica */
+let PR = { topic: "all", q: null, n: 0, ok: 0, lastId: null };
+function pickPractice() {
+  let pool = PR.topic === "all" ? Q : PR.topic === "wrong" ? Q.filter(q => S.wrong[q.id]) : Q.filter(q => q.t === PR.topic);
+  if (!pool.length) return null;
+  if (pool.length > 1) pool = pool.filter(q => q.id !== PR.lastId);
+  const weights = pool.map(q => { const st = S.stats[q.id]; if (S.wrong[q.id]) return 5; if (!st) return 3; return st.w > 0 ? 2 : 1; });
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i]; }
+  return pool[pool.length - 1];
+}
+function renderPractice() {
+  const chips = [["all", "Todos"], ...Object.entries(TOPICS), ["wrong", "Mis errores"]];
+  const panel = h(`<section class="panel">
+    <h2>Práctica por tema</h2>
+    <p class="lead">Respuesta y explicación al instante. Las que fallaste salen más seguido.</p>
+    <div class="chips">${chips.map(([k, n]) => { const a = k !== "all" && k !== "wrong" ? topicAcc(k) : null; const cnt = k === "wrong" ? Object.keys(S.wrong).length : null; return `<button class="chip" type="button" data-k="${k}" aria-pressed="${PR.topic === k}">${esc(n)}${a ? ` <span class="p">${a.pct}%</span>` : ""}${cnt != null ? ` <span class="p">${cnt}</span>` : ""}</button>`; }).join("")}</div>
+    <div class="progress"><div class="label"><span>Esta sesión: <span class="num">${PR.ok}</span> de <span class="num">${PR.n}</span> bien</span></div></div>
+    <div class="qslot"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn green" type="button" id="prNext">Siguiente</button></div>
+  </section>`);
+  view.append(settingsRow());
+  view.append(panel);
+  panel.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { PR.topic = c.dataset.k; PR.q = null; route(); }));
+  if (!PR.q) { PR.q = pickPractice(); if (PR.q) PR.q._order = null; }
+  const slot = $(".qslot", panel);
+  if (!PR.q) { slot.append(h(`<p class="empty">No tenés errores pendientes. Elegí otro tema.</p>`)); $("#prNext", panel).hidden = true; return; }
+  let answered = false;
+  const card = questionCard(PR.q, { instant: true, onPick: ok => { answered = true; PR.n++; if (ok) PR.ok++; $(".progress .label span", panel).innerHTML = `Esta sesión: <span class="num">${PR.ok}</span> de <span class="num">${PR.n}</span> bien`; } });
+  slot.append(card);
+  function next() { PR.lastId = PR.q.id; PR.q = null; route(); }
+  $("#prNext", panel).addEventListener("click", next);
+  keyHandler = e => { if (/^[1-4]$/.test(e.key)) card._pick(+e.key - 1); else if (e.key === "Enter" && answered) next(); };
+}
+
+/* Tarjetas */
+let CARD = { deck: "num", queue: null, flipped: false };
+function buildQueue() { CARD.queue = shuffle(DECKS[CARD.deck].cards.map((c, i) => i).filter(i => !S.known[CARD.deck + i])); CARD.flipped = false; }
+function cardFace(txt) {
+  if (txt.startsWith("sign:")) return signSVG(txt.slice(5));
+  if (txt.startsWith("color:")) return `<span class="swatch" style="background:${txt.slice(6)}"></span><span class="small">¿Qué significa este color?</span>`;
+  return `<span class="face">${esc(txt)}</span>`;
+}
+function renderCards() {
+  if (!CARD.queue) buildQueue();
+  const deck = DECKS[CARD.deck];
+  const knownN = deck.cards.filter((c, i) => S.known[CARD.deck + i]).length;
+  const panel = h(`<section class="panel">
+    <h2>Tarjetas</h2>
+    <div class="deck-tabs">${Object.entries(DECKS).map(([k, d]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${CARD.deck === k}">${esc(d.name)}</button>`).join("")}</div>
+    <div class="progress"><div class="label"><span>Quedan <span class="num">${CARD.queue.length}</span></span><span>Aprendidas <span class="num">${knownN}</span> de <span class="num">${deck.cards.length}</span></span></div><div class="track"><div class="fill" style="width:${(knownN / deck.cards.length) * 100}%"></div></div></div>
+    <div class="cslot"></div>
+    <p class="small">Tocá la tarjeta para voltearla. Atajos: <kbd>Espacio</kbd> voltear, <kbd>1</kbd> otra vez, <kbd>2</kbd> me la sé.</p>
+  </section>`);
+  panel.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { CARD.deck = c.dataset.k; buildQueue(); route(); }));
+  const slot = $(".cslot", panel);
+  if (!CARD.queue.length) {
+    slot.append(h(`<div style="display:grid;gap:12px"><p class="empty">Terminaste este mazo.</p><div class="row"><button class="btn ghost" type="button" id="deckReset">Repasar el mazo de nuevo</button></div></div>`));
+    $("#deckReset", slot).addEventListener("click", () => { deck.cards.forEach((c, i) => { delete S.known[CARD.deck + i]; }); save(); buildQueue(); route(); });
+    view.append(panel); return;
+  }
+  const idx = CARD.queue[0];
+  const [front, back] = deck.cards[idx];
+  const card = h(`<button class="flash ${CARD.flipped ? "back" : ""}" type="button" aria-label="Voltear tarjeta"><span class="side">${CARD.flipped ? "Respuesta" : "Pregunta"}</span>${CARD.flipped ? `<span class="face">${esc(back)}</span>` : cardFace(front)}</button>`);
+  const flip = () => { CARD.flipped = !CARD.flipped; route(); };
+  card.addEventListener("click", flip);
+  const again = () => { CARD.queue.push(CARD.queue.shift()); CARD.flipped = false; route(); };
+  const know = () => { S.known[CARD.deck + idx] = 1; save(); CARD.queue.shift(); CARD.flipped = false; route(); };
+  const btns = h(`<div class="row" style="justify-content:space-between"><button class="btn ghost" type="button" id="cAgain">Otra vez</button><button class="btn green" type="button" id="cKnow">Me la sé</button></div>`);
+  $("#cAgain", btns).addEventListener("click", again);
+  $("#cKnow", btns).addEventListener("click", know);
+  slot.append(card, btns);
+  keyHandler = e => { if (e.key === " ") { e.preventDefault(); flip(); } else if (e.key === "1") again(); else if (e.key === "2") know(); };
+  view.append(panel);
+}
+
+/* Errores */
+function renderErrors() {
+  const ids = Object.keys(S.wrong).filter(id => QBY[id]);
+  const panel = h(`<section class="panel">
+    <h2>Mis errores</h2>
+    <p class="lead">${ids.length ? `Tenés ${ids.length} pregunta${ids.length === 1 ? "" : "s"} pendiente${ids.length === 1 ? "" : "s"}. Cada una sale de esta lista cuando la respondés bien.` : "No tenés errores pendientes. Hacé un simulacro o practicá un tema para encontrar los puntos débiles."}</p>
+    ${ids.length ? `<div class="row"><button class="btn green" type="button" id="errPractice">Practicar estas</button></div>` : `<div class="row"><a class="btn green" href="#simulacro" style="text-decoration:none">Hacer un simulacro</a></div>`}
+    <div class="review"></div>
+  </section>`);
+  const box = $(".review", panel);
+  ids.map(id => QBY[id]).sort((a, b) => a.t.localeCompare(b.t)).forEach(q => box.append(h(`<div class="review-item"><span class="qtopic">${esc(TOPICS[q.t])}</span>${q.s ? `<div class="qsign" style="justify-content:flex-start">${signSVG(q.s).replace("<svg ", '<svg style="width:72px;height:72px" ')}</div>` : ""}<p class="q">${esc(q.q)}</p><p class="ans">✓ ${esc(q.a)}</p><p class="es">${esc(q.e)}</p></div>`)));
+  const btn = $("#errPractice", panel);
+  if (btn) btn.addEventListener("click", () => { PR = { topic: "wrong", q: null, n: 0, ok: 0, lastId: null }; location.hash = "#practica"; });
+  view.append(panel);
+}
+
+document.addEventListener("keydown", e => {
+  if (!keyHandler) return;
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+  keyHandler(e);
+});
+window.addEventListener("hashchange", route);
+updateBadge();
+route();
+})();
+</script>
+</body>
+</html>
