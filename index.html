@@ -270,6 +270,60 @@ const RAW = [
 ["S","A \"Begin Right Turn Lane – Yield to Bikes\" sign means:","As you enter the turn lane, yield to bicyclists going straight",["Bicyclists must yield to you","Bicycles are not allowed in this lane","You may turn right without stopping"],"Al entrar al carril de giro derecho, cedé a los ciclistas que siguen recto.",null],
 ["S","White X-shaped markings painted next to railroad tracks (the dynamic envelope) show:","The area where you must never stop",["A place to wait for the train","A bicycle crossing","A pedestrian crosswalk"],"Dynamic envelope: zona que necesita el tren para pasar. Nunca te detengas ahí.",null],
 ["S","\"Slower Traffic Keep Right\" means:","Slower vehicles must use the right lane unless passing",["Only trucks may use the right lane","The right lane ends ahead","You must pass on the right"],"El tráfico lento va a la derecha y sale del carril izquierdo si lo alcanza alguien más rápido.",null],
+["S", "The plate under this STOP sign means:", "Traffic from all directions must stop", ["Only you must stop", "Stop only if a car is coming", "Stop, then yield to the car on your left"], "All Way: paran todos. Pasa primero el que llegó primero; si llegan juntos, cede al de la derecha.", "allway"],
+["S", "This sign on an expressway exit ramp shows:", "The maximum safe speed for the exit ramp", ["The minimum speed on the ramp", "The speed limit on the highway", "The exit number"], "Exit Speed: velocidad máxima segura en la rampa de salida de la autopista.", "exitspeed"],
+["S", "What does this sign mean?", "Fines are doubled for speeding in this active school or work zone", ["Fines are doubled at night", "Fines are doubled for parking", "Fines are doubled on toll roads"], "Se pone en zonas escolares activas y zonas de trabajo con trabajadores.", "fines"],
+["S", "What does this sign mean?", "The left lane must turn left; the next lane may turn left or go straight", ["Both lanes must turn left", "Left turns are not allowed", "Both lanes must go straight"], "Turn Lanes: el carril izquierdo gira obligatoriamente; el de al lado puede girar o seguir recto.", "turnlanes"],
+["S", "What does this sign mean?", "The center lane is only for left turns from both directions", ["The center lane is for passing", "The center lane is for buses", "The center lane is for emergency stops"], "Carril central compartido para girar a la izquierda en ambos sentidos. Nunca para rebasar.", "centerturn"],
+["S", "What does this sign mean?", "Traffic in the left lane must turn left at the intersection ahead", ["You may not turn left", "The left lane ends ahead", "Keep to the left"], "Left Lane Must Turn Left: si vas en el carril izquierdo, tenés que girar a la izquierda.", "leftmust"],
+["S", "What does this sign mean?", "A right-turn lane begins; yield to bicyclists going straight", ["Turn right on red without stopping", "The right lane ends", "Bicycles must turn right"], "Al entrar al carril de giro derecho, cedé a los ciclistas que siguen recto.", "beginright"],
+["S", "What does this sign mean?", "No right turn", ["Right turn only", "No U-turn", "Keep right"], "Círculo rojo con raya = prohibido lo que muestra. Aquí: no girar a la derecha.", "noright"],
+["S", "What does this sign mean?", "Do not turn while the light is red; wait for the green light", ["Turn right on red after stopping", "Red light camera ahead", "No turns at any time"], "No Turn on Red: ni a la derecha ni a la izquierda con roja.", "noturnred"],
+["S", "What does this sign mean?", "You may not turn right or left at this intersection", ["You may turn only on green", "No U-turns", "Only buses may turn"], "No Turns: prohibido girar a cualquier lado.", "noturns"],
+["S", "What does this sign mean?", "You cannot go straight; you must turn right or left", ["Two-way traffic ahead", "Divided highway ahead", "The road narrows"], "Must Turn: no se puede seguir recto.", "mustturn"],
+["S", "What does this sign mean?", "Traffic moves only in the direction of the arrow", ["Right turn only", "Detour to the right", "The right lane ends"], "One Way: un solo sentido, el de la flecha.", "oneway"],
+["S", "What does this sign mean?", "Stay to the right of the divider", ["Keep left", "The right lane ends", "The road curves right"], "Keep Right: pasá por la derecha del divisor u obstáculo.", "keepright"],
+["S", "What does this sign mean?", "Slower traffic must use the right lane unless passing", ["Only trucks may use the right lane", "The right lane ends ahead", "You must pass on the right"], "El tráfico lento va a la derecha y sale del carril izquierdo si lo alcanza alguien más rápido.", "slower"],
+["S", "What does this sign mean?", "You may pass, but do so with caution", ["No passing", "Pass only on the right", "The passing lane ends"], "Pass With Care: se permite rebasar con precaución.", "passcare"],
+["S", "What does this sign mean?", "A lane ahead is reserved for certain vehicles, such as buses or carpools", ["A lane is closed for construction", "A railroad crossing is ahead", "The lane is slippery"], "El rombo indica carril restringido (buses, carpool o bicicletas).", "restricted"],
+["S", "What does this sign mean?", "You may stop only in an emergency", ["Only emergency vehicles may use this road", "Stop here for inspection", "Rest area ahead"], "Emergency Stopping Only: solo se para por emergencia.", "emergencystop"],
+["S", "What does this sign mean?", "If you stop, you must park off the pavement", ["No parking anywhere on this road", "Parking is allowed only on the pavement", "The pavement ends ahead"], "No Parking on Pavement: si parás, hacelo fuera del pavimento.", "noparkpave"],
+["S", "What does this sign mean?", "Parking only for vehicles with a disabled parking permit that are carrying a person with a disability", ["Parking for hospital visitors", "Wheelchair crossing ahead", "Free parking for 2 hours"], "El carro debe tener el permiso y llevar a la persona con discapacidad.", "disabled"],
+["S", "What does this sign mean?", "There is a traffic signal ahead", ["Railroad crossing ahead", "The signal ahead is out of order", "Stop here"], "Signal Ahead: semáforo adelante; bajá la velocidad, puede haber poca visibilidad.", "signalahead"],
+["S", "What does this sign mean?", "A stop sign is ahead; slow down and be ready to stop", ["Stop here", "All-way stop", "Road closed ahead"], "Stop Ahead: viene una señal de STOP.", "stopahead"],
+["S", "What does this sign mean?", "A yield sign is ahead; slow down and be ready to yield", ["Merge left", "No passing zone", "Your lane ends"], "Yield Ahead: viene un ceda el paso.", "yieldahead"],
+["S", "What does this sign mean?", "The speed limit will be lower ahead", ["Minimum speed ahead", "Speed camera ahead", "School zone ahead"], "Speed Reduction: aviso de que baja el límite de velocidad.", "speedreduction"],
+["S", "What does this sign mean?", "The road curves left ahead; 25 MPH is the highest safe speed for the curve", ["The speed limit for the whole road is 25 MPH", "Turn left at the next street", "The minimum speed in the curve is 25 MPH"], "La placa amarilla de velocidad es velocidad recomendada (advisory) para esa curva.", "advisory"],
+["S", "What does this sign mean?", "Two-way traffic ahead: there will be oncoming traffic", ["Divided highway ahead", "Merging traffic", "Two lanes going the same way"], "Two-Way Traffic Ahead: la vía de un sentido pasa a doble sentido.", "twoway"],
+["S", "What does this sign mean?", "Another lane joins yours ahead; watch for merging traffic", ["Your lane ends", "Side road ahead", "Divided highway ahead"], "Merging Traffic: otro carril se une al tuyo; preparate para ceder.", "merge"],
+["S", "What does this sign mean?", "The right lane ends; traffic must merge left", ["Two-way traffic ahead", "The road curves", "A lane is added ahead"], "Lane Reduction: el carril derecho termina; el de la izquierda deja entrar.", "laneends"],
+["S", "What does this sign mean?", "A roundabout is ahead; slow down and be ready to yield", ["U-turns are allowed", "The traffic circle is closed", "Detour ahead"], "Rotonda adelante: cedé al tráfico que ya circula.", "roundabout"],
+["S", "What does this sign mean?", "The highway ahead is divided by a median; keep right", ["The divided highway ends", "Two-way traffic with no median", "Merging traffic"], "Divided Highway Ahead: viene una mediana o barrera; mantenete a la derecha.", "dividedahead"],
+["S", "What does this sign mean?", "The divided highway ends; you will be on a two-way road, so keep right", ["The divided highway begins", "Your lane ends", "Merge right"], "Divided Highway Ends: termina el divisor a 350–500 pies; pasás a doble sentido.", "dividedends"],
+["S", "What does this sign mean?", "Sharp right turn ahead; slow down and do not pass", ["The right lane ends", "Side road on the right", "Gentle curve to the right"], "Giro cerrado a la derecha: bajá la velocidad, no rebases.", "sharpright"],
+["S", "What does this sign mean?", "The road curves right, then left; slow down and do not pass", ["Winding road with many curves", "The lane shifts left", "Sharp right turn"], "Reverse Curve: curva a la derecha y luego a la izquierda.", "reversecurve"],
+["S", "What does this sign mean?", "Several curves ahead; drive slowly and do not pass", ["Slippery road", "Only one curve ahead", "Detour ahead"], "Winding Road: varias curvas seguidas.", "winding"],
+["S", "What does this sign mean?", "A road crosses the highway ahead; watch for traffic from both sides", ["Hospital ahead", "Railroad crossing ahead", "Four-way stop"], "Cross Road: cruce de carreteras; mirá a ambos lados.", "crossroad"],
+["S", "What does this sign mean?", "Another road enters from the right; watch for traffic from that side", ["Right turn only", "Sharp right turn", "The lane ends on the right"], "Side Road: entra una vía desde el lado que muestra.", "sideroad"],
+["S", "What does this sign mean?", "Bicycle crossing ahead; watch for bicyclists", ["Bike lane only", "No bicycles allowed", "Bicycle rental ahead"], "Bicycle Crossing: una ciclovía cruza la vía.", "bikecross"],
+["S", "What does this sign mean?", "Pedestrian crossing; slow down or stop for pedestrians", ["School zone ahead", "No pedestrians allowed", "Hiking trail ahead"], "Pedestrian Crossing (amarillo-verde fluorescente): cedé a los peatones.", "pedcross"],
+["S", "What does this sign mean?", "Animals may cross the road, especially at dawn, dusk and night", ["Zoo ahead", "Hunting area", "No animals allowed"], "Animal Crossing: más actividad al amanecer, atardecer y de noche.", "deer"],
+["S", "What does this sign mean?", "Emergency vehicles may enter or cross the road ahead", ["Fire station closed", "Trucks only", "Emergency stopping only"], "Emergency Vehicle Crossing: pueden salir bomberos o ambulancias.", "emergencyveh"],
+["S", "What does this sign mean?", "Watch for trucks entering or crossing the road", ["Trucks are not allowed", "Truck lane only", "Weigh station ahead"], "Truck Crossing: camiones entrando o cruzando.", "truckcross"],
+["S", "What does this sign mean?", "The road is slippery when wet; slow down and don't brake or speed up quickly", ["Winding road ahead", "Car wash ahead", "Gravel road ahead"], "Slippery When Wet: despacio, sin acelerar ni frenar brusco.", "slippery"],
+["S", "What does this sign mean?", "There is a low place in the road; slow down, it may be filled with water", ["Hill ahead", "Speed bump ahead", "Pavement ends"], "Dip: hondonada; si tiene agua, prepararse para dar la vuelta.", "dip"],
+["S", "What does this sign mean?", "The bridge has room for two lanes but very little clearance; stay in your lane", ["Only one vehicle at a time may cross", "The bridge is closed", "Drawbridge ahead"], "Narrow Bridge: caben dos carriles con poco espacio.", "narrowbridge"],
+["S", "What does this sign mean?", "Only one vehicle at a time can cross; make sure it is clear before crossing", ["The bridge has two lanes", "No trucks on the bridge", "The bridge is for pedestrians only"], "One Lane Bridge: pasa un vehículo a la vez.", "onelane"],
+["S", "What does this sign mean?", "Downhill grade ahead; slow down and be ready to use a lower gear", ["Truck stop ahead", "Runaway truck ramp", "Steep uphill only"], "Hill/Downgrade: bajada; usá marcha baja para controlar la velocidad.", "hill"],
+["S", "What does this sign mean?", "Do not enter if your vehicle is taller than 12 feet 6 inches", ["The road is 12 feet 6 inches wide", "Speed limit 12 MPH", "Bridge weight limit"], "Low Clearance: altura máxima permitida.", "lowclear"],
+["S", "What does this sign mean?", "The paved road changes to gravel or dirt", ["Road closed", "Construction ahead", "Toll road ends"], "Pavement Ends: termina el pavimento.", "paveends"],
+["S", "What does this sign mean?", "The ground beside the road is soft; leave the pavement only in an emergency", ["The road is slippery when wet", "Trucks must use the shoulder", "The shoulder is a parking area"], "Soft Shoulder: orilla blanda.", "softshoulder"],
+["S", "What does this sign mean?", "School crossing: slow down, watch for children and obey crossing guards", ["Playground ahead", "School bus parking", "Children's hospital ahead"], "School Crossing: la flecha marca dónde cruzan los niños.", "schoolcross"],
+["S", "What does this sign mean?", "The school zone speed limit is 20 MPH when the lights are flashing", ["The limit is 20 MPH day and night", "20 MPH applies only to school buses", "The minimum speed is 20 MPH"], "Zona escolar: no pasar de 20 MPH en el horario indicado o con luz intermitente.", "schoolspeed"],
+["S", "What does this sign mean?", "End of the reduced-speed school zone", ["The school is closed", "No school buses", "A school zone begins"], "End School Zone: termina la velocidad reducida.", "endschool"],
+["S", "What does this sign mean?", "School bus stop ahead; be prepared to stop", ["Bus lane only", "School parking", "Bus station ahead"], "School Bus Stop Ahead: la parada está oculta por una curva o colina.", "busstop"],
+["S", "What does this sign mean?", "Road construction 500 feet ahead", ["Detour in 500 feet", "Rest area in 500 feet", "Toll booth in 500 feet"], "Naranja = obras. Bajá la velocidad; multas al doble con trabajadores.", "roadwork"],
+["S", "What does this sign mean?", "A flagger is ahead; slow down and follow the flagger's directions", ["Race track ahead", "Pedestrian crossing", "Parade route"], "Flagger: trabajador que dirige el tráfico con bandera o señal.", "flagger"],
 
 ["M","A steady yellow light means:","The light is about to turn red; stop if you can do so safely",["Speed up to get through before it turns red","The light will stay yellow; proceed with caution","Stop only if pedestrians are present"],"Amarilla fija = va a cambiar a rojo. Pará si podés hacerlo con seguridad.",null],
 ["M","A flashing yellow light means:","Proceed with caution",["Come to a complete stop","The signal is broken; treat it as an all-way stop","Only pedestrians may cross"],"Amarilla intermitente = precaución (intersección peligrosa, curva o cruce escolar).",null],
@@ -529,10 +583,74 @@ const DECKS = {
     ["Work zone","Zona de trabajo"],["Felony / misdemeanor","Delito grave / delito menor"],["Suspended / revoked","Suspendida / revocada"],["Ticket / citation","Multa"],
     ["Unattended vehicle","Vehículo sin nadie adentro"],["Proof of insurance","Prueba de seguro"],["Vehicle registration","Registro del vehículo"],["Dim your headlights","Bajar las luces"]
   ]},
-  sig: { name: "Señales y colores", cards: [
-    ["sign:stop","STOP: alto total"],["sign:yield","YIELD: ceder el paso"],["sign:pennant","Zona de no rebasar (va a la izquierda)"],["sign:school","Escuela o cruce escolar"],
-    ["sign:rr","Cruce de tren adelante"],["sign:crossbuck","Cruce de tren: ceder al tren"],["sign:wrongway","Sentido contrario: da la vuelta"],["sign:donotenter","No entrar"],
-    ["sign:diamond","Advertencia: curva adelante"],["sign:speed","Regulatoria: límite de velocidad"],["sign:nouturn","Prohibido la vuelta en U"],
+  sig: { name: "Señales", cards: [
+    ["sign:stop", "STOP: alto total"],
+    ["sign:allway", "STOP en todas las direcciones: paran todos"],
+    ["sign:yield", "YIELD: ceder el paso"],
+    ["sign:donotenter", "No entrar"],
+    ["sign:wrongway", "Sentido contrario: da la vuelta"],
+    ["sign:speed", "Límite de velocidad (regulatoria)"],
+    ["sign:exitspeed", "Velocidad máxima en la rampa de salida"],
+    ["sign:fines", "Multas por velocidad al doble (zona escolar o de trabajo)"],
+    ["sign:turnlanes", "Izquierdo gira a la izquierda; el otro gira o sigue recto"],
+    ["sign:centerturn", "Carril central solo para girar a la izquierda (ambos sentidos)"],
+    ["sign:leftmust", "El carril izquierdo debe girar a la izquierda"],
+    ["sign:beginright", "Empieza carril de giro derecho: cedé a ciclistas"],
+    ["sign:nouturn", "Prohibida la vuelta en U"],
+    ["sign:noright", "Prohibido girar a la derecha"],
+    ["sign:noturnred", "No girar con luz roja"],
+    ["sign:noturns", "Prohibido girar a cualquier lado"],
+    ["sign:mustturn", "No se sigue recto: girá a la derecha o izquierda"],
+    ["sign:oneway", "Un solo sentido"],
+    ["sign:keepright", "Mantenete a la derecha del divisor"],
+    ["sign:slower", "Tráfico lento por la derecha"],
+    ["sign:passcare", "Podés rebasar con precaución"],
+    ["sign:restricted", "Carril reservado (buses, carpool, bicis)"],
+    ["sign:emergencystop", "Parar solo por emergencia"],
+    ["sign:noparkpave", "Si parás, fuera del pavimento"],
+    ["sign:disabled", "Parqueo solo con permiso de discapacidad"],
+    ["sign:pennant", "Zona de no rebasar (va a la izquierda)"],
+    ["sign:diamond", "Curva a la derecha"],
+    ["sign:signalahead", "Semáforo adelante"],
+    ["sign:stopahead", "STOP adelante"],
+    ["sign:yieldahead", "Ceda el paso adelante"],
+    ["sign:speedreduction", "Baja el límite de velocidad adelante"],
+    ["sign:advisory", "Curva a la izquierda: máximo seguro 25 MPH"],
+    ["sign:twoway", "Doble sentido adelante"],
+    ["sign:merge", "Se incorpora tráfico a tu carril"],
+    ["sign:laneends", "Termina el carril derecho: incorporate a la izquierda"],
+    ["sign:roundabout", "Rotonda adelante"],
+    ["sign:dividedahead", "Empieza carretera dividida"],
+    ["sign:dividedends", "Termina la carretera dividida: doble sentido"],
+    ["sign:sharpright", "Giro cerrado a la derecha"],
+    ["sign:reversecurve", "Curva doble: derecha y luego izquierda"],
+    ["sign:winding", "Camino con muchas curvas"],
+    ["sign:crossroad", "Cruce de carreteras"],
+    ["sign:sideroad", "Vía que entra por un lado"],
+    ["sign:bikecross", "Cruce de ciclistas"],
+    ["sign:pedcross", "Cruce de peatones"],
+    ["sign:deer", "Cruce de animales"],
+    ["sign:emergencyveh", "Cruce de vehículos de emergencia"],
+    ["sign:truckcross", "Cruce de camiones"],
+    ["sign:slippery", "Resbaloso cuando está mojado"],
+    ["sign:dip", "Hondonada (puede tener agua)"],
+    ["sign:narrowbridge", "Puente angosto"],
+    ["sign:onelane", "Puente de un solo carril"],
+    ["sign:hill", "Bajada: usá marcha baja"],
+    ["sign:lowclear", "Altura máxima 12 pies 6 pulgadas"],
+    ["sign:paveends", "Termina el pavimento"],
+    ["sign:softshoulder", "Orilla blanda"],
+    ["sign:rr", "Cruce de tren adelante"],
+    ["sign:crossbuck", "Cruce de tren: ceder al tren"],
+    ["sign:school", "Escuela cerca"],
+    ["sign:schoolcross", "Cruce escolar"],
+    ["sign:schoolspeed", "Zona escolar: 20 MPH con luces intermitentes"],
+    ["sign:endschool", "Fin de la zona escolar"],
+    ["sign:busstop", "Parada de bus escolar adelante"],
+    ["sign:roadwork", "Obras a 500 pies"],
+    ["sign:flagger", "Banderillero adelante"]
+  ]},
+  col: { name: "Colores", cards: [
     ["color:#E8710A","Naranja: obras y mantenimiento"],["color:#F2BF00","Amarillo: advertencia general"],["color:#C6E020","Amarillo-verde fluorescente: escuela, peatones, bicis"],
     ["color:#C8102E","Rojo: alto, ceda, no entrar, sentido contrario"],["color:#0D6B42","Verde: guía, direcciones y distancias"],["color:#1F4E9C","Azul: servicios y parqueo de discapacitados"],
     ["color:#6B4A2B","Café: parques, recreación e historia"],["color:#FFFFFF","Blanco y negro: regulatoria (reglas y límites)"]
@@ -541,22 +659,98 @@ const DECKS = {
 
 /* ---------- Sign drawings ---------- */
 function signSVG(k) {
-  const T = (x, y, s, txt, fill, w) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w || 800}" fill="${fill}" text-anchor="middle" font-family="Overpass, Arial, sans-serif">${txt}</text>`;
-  const open = `<svg viewBox="0 0 120 120" role="img" aria-label="Señal de tránsito">`;
+  const K = "#111111", Y = "#F2BF00", FY = "#C6E020", O = "#E8710A", W = "#FFFFFF", RD = "#C8102E";
+  const f = n => Math.round(n * 10) / 10;
+  const T = (x, y, s, txt, fill, w) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w || 800}" fill="${fill || K}" text-anchor="middle" font-family="Overpass, Arial, sans-serif">${txt}</text>`;
+  const L = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || K}" stroke-width="${w || 8}" stroke-linejoin="round"/>`;
+  const H = (x, y, ang, s, c) => { s = s || 13; const r = ang * Math.PI / 180, dx = Math.sin(r), dy = -Math.cos(r), bx = x - dx * s, by = y - dy * s, w = s * 0.8; return `<polygon points="${f(x)},${f(y)} ${f(bx - dy * w)},${f(by + dx * w)} ${f(bx + dy * w)},${f(by - dx * w)}" fill="${c || K}"/>`; };
+  const DIA = (fill, inner) => `<polygon points="60,3 117,60 60,117 3,60" fill="${fill}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><polygon points="60,9 111,60 60,111 9,60" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>` + inner;
+  const SDIA = (fill, inner) => `<polygon points="60,2 100,42 60,82 20,42" fill="${fill}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><polygon points="60,7 95,42 60,77 25,42" fill="none" stroke="${K}" stroke-width="2"/>` + inner;
+  const RECT = (x, y, w, h, fill, inner) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${K}" stroke-width="2.5"/><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="3" fill="none" stroke="${K}" stroke-width="1.5"/>` + inner;
+  const NOSYM = inner => RECT(6, 6, 108, 108, W, inner + `<circle cx="60" cy="60" r="44" fill="none" stroke="${RD}" stroke-width="8"/><line x1="29" y1="29" x2="91" y2="91" stroke="${RD}" stroke-width="8"/>`);
+  const OCT = (cx, cy, r, fill) => { const a = r * 0.414; return `<polygon points="${f(cx - a)},${f(cy - r)} ${f(cx + a)},${f(cy - r)} ${f(cx + r)},${f(cy - a)} ${f(cx + r)},${f(cy + a)} ${f(cx + a)},${f(cy + r)} ${f(cx - a)},${f(cy + r)} ${f(cx - r)},${f(cy + a)} ${f(cx - r)},${f(cy - a)}" fill="${fill}"/>`; };
+  const KIDS = (tr) => `<g transform="${tr}"><circle cx="48" cy="52" r="7" fill="${K}"/><circle cx="74" cy="58" r="6" fill="${K}"/><path d="M41 62 h14 l3 26 h-6 l-2 -14 l-2 14 h-6 z M68 67 h12 l2 21 h-5 l-2 -11 l-2 11 h-5 z" fill="${K}"/></g>`;
+  let b = "";
   switch (k) {
-    case "stop": return open + `<polygon points="37,4 83,4 116,37 116,83 83,116 37,116 4,83 4,37" fill="#C8102E"/><polygon points="39,9 81,9 111,39 111,81 81,111 39,111 9,81 9,39" fill="none" stroke="#FFFFFF" stroke-width="3"/>` + T(60, 71, 30, "STOP", "#FFFFFF") + `</svg>`;
-    case "yield": return open + `<polygon points="8,12 112,12 60,108" fill="#FFFFFF" stroke="#C8102E" stroke-width="14" stroke-linejoin="round"/>` + T(60, 46, 15, "YIELD", "#C8102E") + `</svg>`;
-    case "pennant": return open + `<polygon points="6,20 114,60 6,100" fill="#F2BF00" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>` + T(34, 52, 11, "NO", "#111111") + T(34, 64, 11, "PASSING", "#111111") + T(34, 76, 11, "ZONE", "#111111") + `</svg>`;
-    case "school": return open + `<polygon points="60,6 114,48 114,114 6,114 6,48" fill="#C6E020" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="56" r="7" fill="#111111"/><circle cx="74" cy="62" r="6" fill="#111111"/><path d="M41 66 h14 l3 26 h-6 l-2 -14 l-2 14 h-6 z M68 71 h12 l2 21 h-5 l-2 -11 l-2 11 h-5 z" fill="#111111"/>` + T(60, 108, 12, "SCHOOL", "#111111") + `</svg>`;
-    case "rr": return open + `<circle cx="60" cy="60" r="54" fill="#F2BF00" stroke="#111111" stroke-width="3"/><line x1="26" y1="26" x2="94" y2="94" stroke="#111111" stroke-width="7"/><line x1="94" y1="26" x2="26" y2="94" stroke="#111111" stroke-width="7"/>` + T(32, 69, 22, "R", "#111111") + T(88, 69, 22, "R", "#111111") + `</svg>`;
-    case "crossbuck": return open + `<g transform="rotate(35 60 60)"><rect x="2" y="49" width="116" height="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>` + T(60, 64, 11, "RAILROAD", "#111111") + `</g><g transform="rotate(-35 60 60)"><rect x="2" y="49" width="116" height="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>` + T(60, 64, 11, "CROSSING", "#111111") + `</g></svg>`;
-    case "wrongway": return open + `<rect x="6" y="28" width="108" height="64" rx="4" fill="#C8102E"/><rect x="10" y="32" width="100" height="56" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>` + T(60, 57, 20, "WRONG", "#FFFFFF") + T(60, 81, 20, "WAY", "#FFFFFF") + `</svg>`;
-    case "donotenter": return open + `<rect x="4" y="4" width="112" height="112" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="#C8102E"/><rect x="20" y="52" width="80" height="16" fill="#FFFFFF"/>` + T(60, 40, 13, "DO NOT", "#FFFFFF") + T(60, 92, 13, "ENTER", "#FFFFFF") + `</svg>`;
-    case "diamond": return open + `<polygon points="60,4 116,60 60,116 4,60" fill="#F2BF00" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><path d="M50 90 V64 Q50 44 70 42 V32 L88 48 L70 64 V54 Q62 56 62 66 V90 Z" fill="#111111"/></svg>`;
-    case "speed": return open + `<rect x="20" y="4" width="80" height="112" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="3"/><rect x="25" y="9" width="70" height="102" rx="3" fill="none" stroke="#111111" stroke-width="1.5"/>` + T(60, 34, 15, "SPEED", "#111111") + T(60, 52, 15, "LIMIT", "#111111") + T(60, 98, 40, "30", "#111111") + `</svg>`;
-    case "nouturn": return open + `<rect x="6" y="6" width="108" height="108" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="3"/><path d="M44 96 V58 Q44 34 64 34 Q84 34 84 58 V66 H94 L78 86 L62 66 H72 V58 Q72 46 64 46 Q56 46 56 58 V96 Z" fill="#111111"/><circle cx="60" cy="60" r="44" fill="none" stroke="#C8102E" stroke-width="8"/><line x1="29" y1="91" x2="91" y2="29" stroke="#C8102E" stroke-width="8"/></svg>`;
+    /* Regulatory */
+    case "stop": b = `<polygon points="37,4 83,4 116,37 116,83 83,116 37,116 4,83 4,37" fill="${RD}"/><polygon points="39,9 81,9 111,39 111,81 81,111 39,111 9,81 9,39" fill="none" stroke="${W}" stroke-width="3"/>` + T(60, 71, 30, "STOP", W); break;
+    case "allway": b = OCT(60, 44, 41, RD) + T(60, 53, 24, "STOP", W) + `<rect x="26" y="90" width="68" height="24" rx="3" fill="${RD}" stroke="${W}" stroke-width="2"/>` + T(60, 107, 13, "ALL WAY", W); break;
+    case "yield": b = `<polygon points="8,12 112,12 60,108" fill="${W}" stroke="${RD}" stroke-width="14" stroke-linejoin="round"/>` + T(60, 46, 15, "YIELD", RD); break;
+    case "donotenter": b = `<rect x="4" y="4" width="112" height="112" rx="6" fill="${W}" stroke="${K}" stroke-width="2"/><circle cx="60" cy="60" r="50" fill="${RD}"/><rect x="20" y="52" width="80" height="16" fill="${W}"/>` + T(60, 40, 13, "DO NOT", W) + T(60, 92, 13, "ENTER", W); break;
+    case "wrongway": b = `<rect x="6" y="28" width="108" height="64" rx="4" fill="${RD}"/><rect x="10" y="32" width="100" height="56" rx="3" fill="none" stroke="${W}" stroke-width="2.5"/>` + T(60, 57, 20, "WRONG", W) + T(60, 81, 20, "WAY", W); break;
+    case "speed": b = RECT(20, 4, 80, 112, W, T(60, 34, 15, "SPEED") + T(60, 52, 15, "LIMIT") + T(60, 98, 40, "30")); break;
+    case "exitspeed": b = RECT(16, 8, 88, 104, Y, T(60, 36, 18, "EXIT") + T(60, 82, 40, "25") + T(60, 103, 12, "MPH")); break;
+    case "fines": b = RECT(8, 14, 104, 92, W, T(60, 44, 15, "SPEEDING") + T(60, 68, 15, "FINES") + T(60, 92, 15, "DOUBLED")); break;
+    case "turnlanes": b = RECT(6, 6, 108, 108, W, L("M38 92 V66 Q38 52 28 52", 7) + H(14, 52, 270, 13) + L("M80 92 V40", 7) + H(80, 26, 0, 13) + L("M80 76 Q80 62 68 62", 7) + H(54, 62, 270, 13) + T(36, 108, 11, "ONLY")); break;
+    case "centerturn": b = RECT(14, 2, 92, 116, W, T(60, 20, 11, "CENTER") + T(60, 32, 11, "LANE") + L("M68 98 V80 Q68 70 56 70", 6) + H(44, 70, 270, 11) + L("M52 40 V50 Q52 58 64 58", 6) + H(76, 58, 90, 11) + T(60, 113, 11, "ONLY")); break;
+    case "leftmust": b = RECT(8, 14, 104, 92, W, T(60, 42, 14, "LEFT LANE") + T(60, 67, 19, "MUST") + T(60, 93, 14, "TURN LEFT")); break;
+    case "beginright": b = RECT(22, 2, 76, 116, W, T(60, 24, 14, "BEGIN") + T(60, 42, 14, "RIGHT") + T(60, 60, 14, "TURN") + T(60, 78, 14, "LANE") + L("M72 88 L58 100", 4) + H(52, 106, 225, 10)); break;
+    case "nouturn": b = NOSYM(`<path d="M44 96 V58 Q44 34 64 34 Q84 34 84 58 V66 H94 L78 86 L62 66 H72 V58 Q72 46 64 46 Q56 46 56 58 V96 Z" fill="${K}"/>`); break;
+    case "noright": b = NOSYM(L("M48 98 V64 Q48 50 62 50 H70", 9) + H(88, 50, 90, 16)); break;
+    case "noturnred": b = RECT(22, 6, 76, 108, W, T(60, 34, 18, "NO") + T(60, 57, 16, "TURN") + T(60, 79, 16, "ON") + T(60, 101, 16, "RED")); break;
+    case "noturns": b = RECT(14, 14, 92, 92, W, T(60, 54, 26, "NO") + T(60, 86, 20, "TURNS")); break;
+    case "mustturn": b = `<rect x="4" y="36" width="112" height="48" rx="5" fill="${Y}" stroke="${K}" stroke-width="2.5"/>` + L("M30 60 H90", 10) + H(12, 60, 270, 18) + H(108, 60, 90, 18); break;
+    case "oneway": b = `<rect x="2" y="40" width="116" height="40" rx="4" fill="${K}"/><polygon points="8,51 86,51 86,45 112,60 86,75 86,69 8,69" fill="${W}"/>` + T(47, 65, 13, "ONE WAY"); break;
+    case "keepright": b = RECT(20, 4, 80, 112, W, `<path d="M36 104 C36 76 38 58 45 50 C52 58 54 76 54 104 Z" fill="${K}"/>` + L("M66 104 V80 Q66 64 76 56 V46", 8) + H(76, 30, 0, 15)); break;
+    case "slower": b = RECT(14, 4, 92, 112, W, T(60, 30, 14, "SLOWER") + T(60, 52, 14, "TRAFFIC") + T(60, 74, 14, "KEEP") + T(60, 96, 14, "RIGHT")); break;
+    case "passcare": b = RECT(18, 8, 84, 104, W, T(60, 42, 21, "PASS") + T(60, 70, 21, "WITH") + T(60, 98, 21, "CARE")); break;
+    case "restricted": b = RECT(18, 2, 84, 116, W, T(60, 22, 10, "RESTRICTED") + T(60, 34, 11, "LANE") + `<polygon points="60,44 74,68 60,92 46,68" fill="none" stroke="${K}" stroke-width="4"/>` + T(60, 110, 11, "AHEAD")); break;
+    case "emergencystop": b = RECT(8, 18, 104, 84, W, T(60, 42, 12, "EMERGENCY") + T(60, 64, 13, "STOPPING") + T(60, 86, 14, "ONLY")); break;
+    case "noparkpave": b = RECT(18, 4, 84, 112, W, T(60, 32, 21, "NO", RD) + T(60, 56, 15, "PARKING", RD) + T(60, 77, 12, "ON") + T(60, 99, 12, "PAVEMENT", RD)); break;
+    case "disabled": b = RECT(14, 2, 92, 116, W, `<rect x="24" y="10" width="72" height="58" rx="3" fill="#1F4E9C"/><circle cx="54" cy="21" r="5" fill="${W}"/>` + L("M54 30 V46 H70 L75 60", 5, W) + L("M54 37 H66", 4, W) + `<circle cx="54" cy="54" r="11" fill="none" stroke="${W}" stroke-width="4"/>` + T(60, 82, 8, "PARKING BY") + T(60, 92, 8, "DISABLED") + T(60, 102, 8, "PERMIT") + T(60, 112, 8, "ONLY")); break;
+    case "pennant": b = `<polygon points="6,20 114,60 6,100" fill="${Y}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>` + T(34, 52, 11, "NO") + T(34, 64, 11, "PASSING") + T(34, 76, 11, "ZONE"); break;
+    /* Warning */
+    case "diamond": b = DIA(Y, `<path d="M50 90 V64 Q50 44 70 42 V32 L88 48 L70 64 V54 Q62 56 62 66 V90 Z" fill="${K}"/>`); break;
+    case "signalahead": b = DIA(Y, `<rect x="47" y="27" width="26" height="66" rx="6" fill="${K}"/><circle cx="60" cy="39" r="8" fill="${RD}"/><circle cx="60" cy="60" r="8" fill="#FFE45C"/><circle cx="60" cy="81" r="8" fill="#22A35A"/>`); break;
+    case "stopahead": b = DIA(Y, L("M60 66 V42", 8) + H(60, 26, 0, 16) + OCT(60, 80, 14, RD)); break;
+    case "yieldahead": b = DIA(Y, L("M60 64 V42", 8) + H(60, 26, 0, 16) + `<polygon points="44,68 76,68 60,94" fill="${W}" stroke="${RD}" stroke-width="5" stroke-linejoin="round"/>`); break;
+    case "speedreduction": b = DIA(Y, `<rect x="40" y="34" width="40" height="52" rx="3" fill="${W}" stroke="${K}" stroke-width="2"/>` + T(60, 47, 9, "SPEED") + T(60, 57, 9, "LIMIT") + T(60, 79, 20, "45")); break;
+    case "advisory": b = SDIA(Y, L("M66 70 V52 Q66 40 54 40 H52", 8) + H(36, 40, 270, 16)) + `<rect x="38" y="88" width="44" height="30" rx="3" fill="${Y}" stroke="${K}" stroke-width="2.5"/>` + T(60, 105, 15, "25") + T(60, 115, 8, "MPH"); break;
+    case "twoway": b = DIA(Y, L("M48 92 V44", 8) + H(48, 28, 0, 16) + L("M72 28 V76", 8) + H(72, 92, 180, 16)); break;
+    case "merge": b = DIA(Y, L("M54 96 V46", 8) + H(54, 30, 0, 16) + L("M80 92 V82 Q80 64 58 56", 7)); break;
+    case "laneends": b = DIA(Y, L("M44 92 V28", 6) + L("M76 92 V76 Q76 60 62 52 V28", 6)); break;
+    case "roundabout": {
+      let s = ""; const r = 22, P = a => [60 + r * Math.cos(a), 60 - r * Math.sin(a)], rad = d => d * Math.PI / 180;
+      for (let i = 0; i < 3; i++) {
+        const a0 = rad(i * 120 + 30), a1 = a0 + rad(75), p0 = P(a0), p1 = P(a1), pt = P(a1 + rad(22));
+        s += `<path d="M${f(p0[0])} ${f(p0[1])} A${r} ${r} 0 0 0 ${f(p1[0])} ${f(p1[1])}" fill="none" stroke="${K}" stroke-width="6"/>` + H(pt[0], pt[1], -(a1 + rad(11)) * 180 / Math.PI, 11);
+      }
+      b = DIA(Y, s); break;
+    }
+    case "dividedahead": b = DIA(Y, `<path d="M60 24 C68 24 69 40 66 72 L54 72 C51 40 52 24 60 24 Z" fill="${K}"/>` + L("M42 30 V80", 7) + H(42, 95, 180, 15) + L("M78 92 V44", 7) + H(78, 29, 0, 15)); break;
+    case "dividedends": b = DIA(Y, `<path d="M60 96 C68 96 69 80 66 48 L54 48 C51 80 52 96 60 96 Z" fill="${K}"/>` + L("M50 26 Q42 34 42 46 V80", 7) + H(42, 95, 180, 15) + L("M78 92 V46 Q78 34 70 28", 7) + H(62, 22, -55, 13)); break;
+    case "sharpright": b = DIA(Y, L("M48 94 V50 H70", 9) + H(88, 50, 90, 18)); break;
+    case "reversecurve": b = DIA(Y, L("M48 96 V82 Q48 66 60 60 Q72 54 72 42", 8) + H(72, 26, 0, 16)); break;
+    case "winding": b = DIA(Y, L("M52 98 Q38 88 52 78 Q66 68 52 58 Q38 48 54 40", 7) + H(64, 28, 40, 15)); break;
+    case "crossroad": b = DIA(Y, L("M60 24 V96", 10) + L("M24 60 H96", 10)); break;
+    case "sideroad": b = DIA(Y, L("M52 22 V98", 10) + L("M52 60 H92", 10)); break;
+    case "bikecross": b = DIA(Y, `<circle cx="38" cy="72" r="12" fill="none" stroke="${K}" stroke-width="4"/><circle cx="82" cy="72" r="12" fill="none" stroke="${K}" stroke-width="4"/>` + L("M38 72 L54 72 L70 54 L48 54 Z", 4) + L("M54 72 L46 48", 4) + L("M42 48 H52", 4) + L("M70 54 L82 72", 4) + L("M70 54 L68 46 H77", 4)); break;
+    case "pedcross": b = DIA(FY, `<circle cx="64" cy="32" r="6.5" fill="${K}"/>` + L("M62 42 L57 66", 9) + L("M61 46 L50 58", 5) + L("M61 46 L72 56", 5) + L("M57 66 L46 88", 6) + L("M57 66 L68 76 L70 90", 6)); break;
+    case "deer": b = DIA(Y, `<g transform="translate(60 60) scale(0.85) translate(-62 -58)"><ellipse cx="58" cy="62" rx="20" ry="8" transform="rotate(-25 58 62)" fill="${K}"/>` + L("M72 54 L80 42", 6) + `<ellipse cx="85" cy="39" rx="6.5" ry="4" transform="rotate(-20 85 39)" fill="${K}"/>` + L("M83 35 L80 25 M83 35 L90 27 M81 30 L76 27", 2.5) + L("M45 70 L35 84", 3.5) + L("M49 71 L43 90", 3.5) + L("M70 55 L84 66", 3.5) + L("M70 59 L78 80", 3.5) + L("M41 69 L36 64", 3) + `</g>`); break;
+    case "emergencyveh": b = DIA(Y, `<rect x="24" y="56" width="58" height="16" fill="${K}"/><path d="M82 56 H89 L96 64 V72 H82 Z" fill="${K}"/>` + L("M28 51 H78", 3) + L("M34 51 V56 M46 51 V56 M58 51 V56 M70 51 V56", 2) + `<circle cx="38" cy="75" r="6" fill="${K}" stroke="${Y}" stroke-width="2"/><circle cx="84" cy="75" r="6" fill="${K}" stroke="${Y}" stroke-width="2"/>`); break;
+    case "truckcross": b = DIA(Y, T(60, 57, 12, "TRUCK") + T(60, 73, 11, "CROSSING")); break;
+    case "slippery": b = DIA(Y, `<path d="M46 48 L50 36 H70 L74 48 Z" fill="${K}"/><rect x="40" y="46" width="40" height="12" rx="3" fill="${K}"/><circle cx="48" cy="60" r="5" fill="${K}"/><circle cx="72" cy="60" r="5" fill="${K}"/>` + L("M48 68 Q40 76 48 84 Q56 92 48 100", 4) + L("M72 68 Q80 76 72 84 Q64 92 72 100", 4)); break;
+    case "dip": b = DIA(Y, T(60, 69, 24, "DIP")); break;
+    case "narrowbridge": b = DIA(Y, T(60, 57, 12, "NARROW") + T(60, 73, 12, "BRIDGE")); break;
+    case "onelane": b = DIA(Y, T(60, 57, 11, "ONE LANE") + T(60, 73, 12, "BRIDGE")); break;
+    case "paveends": b = DIA(Y, T(60, 57, 11, "PAVEMENT") + T(60, 73, 12, "ENDS")); break;
+    case "softshoulder": b = DIA(Y, T(60, 57, 12, "SOFT") + T(60, 73, 11, "SHOULDER")); break;
+    case "hill": b = DIA(Y, `<polygon points="30,60 86,90 36,90" fill="${K}"/><g transform="translate(55 71) rotate(28)"><rect x="-14" y="-20" width="24" height="12" fill="${K}"/><rect x="11" y="-17" width="9" height="9" fill="${K}"/><circle cx="-8" cy="-4" r="4" fill="${K}"/><circle cx="14" cy="-4" r="4" fill="${K}"/></g>`); break;
+    case "lowclear": b = SDIA(Y, T(60, 48, 15, "12'-6\"") + L("M60 30 V24", 3) + H(60, 14, 0, 9) + L("M60 54 V60", 3) + H(60, 70, 180, 9)) + `<rect x="32" y="88" width="56" height="28" rx="3" fill="${Y}" stroke="${K}" stroke-width="2.5"/>` + T(60, 100, 9, "LOW") + T(60, 111, 8, "CLEARANCE"); break;
+    /* Railroad */
+    case "rr": b = `<circle cx="60" cy="60" r="54" fill="${Y}" stroke="${K}" stroke-width="3"/><line x1="26" y1="26" x2="94" y2="94" stroke="${K}" stroke-width="7"/><line x1="94" y1="26" x2="26" y2="94" stroke="${K}" stroke-width="7"/>` + T(32, 69, 22, "R") + T(88, 69, 22, "R"); break;
+    case "crossbuck": b = `<g transform="rotate(35 60 60)"><rect x="2" y="49" width="116" height="22" fill="${W}" stroke="${K}" stroke-width="2.5"/>` + T(27, 64, 11, "RAIL") + T(93, 64, 11, "ROAD") + `</g><g transform="rotate(-35 60 60)"><rect x="2" y="49" width="116" height="22" fill="${W}" stroke="${K}" stroke-width="2.5"/>` + T(27, 64, 11, "CROSS") + T(93, 64, 11, "ING") + `</g>`; break;
+    /* School */
+    case "school": b = `<polygon points="60,6 114,48 114,114 6,114 6,48" fill="${FY}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>` + KIDS("translate(0 8)"); break;
+    case "schoolcross": b = `<polygon points="60,4 104,38 104,86 16,86 16,38" fill="${FY}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>` + KIDS("translate(10 -2) scale(0.85)") + `<rect x="42" y="90" width="36" height="26" rx="3" fill="${FY}" stroke="${K}" stroke-width="2.5"/>` + L("M70 96 L56 107", 4) + H(49, 113, 225, 9); break;
+    case "schoolspeed": b = `<rect x="28" y="2" width="64" height="116" rx="5" fill="${W}" stroke="${K}" stroke-width="2.5"/><rect x="32" y="6" width="56" height="18" rx="2" fill="${Y}"/>` + T(60, 20, 12, "SCHOOL") + T(60, 42, 13, "SPEED") + T(60, 56, 13, "LIMIT") + T(60, 90, 34, "20") + T(60, 103, 8, "WHEN") + T(60, 112, 8, "FLASHING"); break;
+    case "endschool": b = RECT(22, 14, 76, 92, W, T(60, 44, 18, "END") + T(60, 67, 16, "SCHOOL") + T(60, 90, 16, "ZONE")); break;
+    case "busstop": b = DIA(FY, L("M60 44 V36", 6) + H(60, 22, 0, 12) + `<rect x="40" y="54" width="40" height="26" rx="4" fill="${K}"/><rect x="45" y="59" width="30" height="8" fill="${FY}"/><circle cx="49" cy="83" r="5" fill="${K}"/><circle cx="71" cy="83" r="5" fill="${K}"/>` + OCT(36, 66, 5, RD)); break;
+    /* Work zone */
+    case "roadwork": b = DIA(O, T(60, 50, 12, "ROAD") + T(60, 64, 9.5, "CONSTRUCTION") + T(60, 80, 13, "500 FT")); break;
+    case "flagger": b = DIA(O, `<circle cx="52" cy="34" r="6.5" fill="${K}"/>` + L("M52 44 V68", 10) + L("M52 68 L45 92 M52 68 L59 92", 6) + L("M54 52 L72 48", 5) + L("M72 50 V34", 3) + `<rect x="72" y="32" width="12" height="10" fill="${K}"/>`); break;
   }
-  return "";
+  return b ? `<svg viewBox="0 0 120 120" role="img" aria-label="Señal de tránsito">${b}</svg>` : "";
 }
 
 /* ---------- Storage (per-viewer convenience only) ---------- */
@@ -722,8 +916,10 @@ function buildSim() {
   const keys = Object.keys(by);
   const quota = {}; let sum = 0;
   keys.forEach(t => { quota[t] = Math.max(3, Math.round(50 * by[t].length / Q.length)); sum += quota[t]; });
+  if (quota.S > 14) { sum -= quota.S - 14; quota.S = 14; }
   while (sum > 50) { const t = keys.reduce((a, b) => quota[a] >= quota[b] ? a : b); quota[t]--; sum--; }
-  while (sum < 50) { const t = keys.reduce((a, b) => (by[a].length - quota[a]) >= (by[b].length - quota[b]) ? a : b); quota[t]++; sum++; }
+  const others = keys.filter(t => t !== "S");
+  while (sum < 50) { const t = others.reduce((a, b) => (by[a].length - quota[a]) >= (by[b].length - quota[b]) ? a : b); quota[t]++; sum++; }
   let picked = [];
   keys.forEach(t => { picked = picked.concat(shuffle(by[t]).slice(0, quota[t])); });
   picked = shuffle(picked).map(q => { q._order = null; return q; });
@@ -811,7 +1007,7 @@ function simResult() {
 /* Práctica */
 let PR = { topic: "all", q: null, n: 0, ok: 0, lastId: null };
 function pickPractice() {
-  let pool = PR.topic === "all" ? Q : PR.topic === "wrong" ? Q.filter(q => S.wrong[q.id]) : Q.filter(q => q.t === PR.topic);
+  let pool = PR.topic === "all" ? Q : PR.topic === "wrong" ? Q.filter(q => S.wrong[q.id]) : PR.topic === "img" ? Q.filter(q => q.s) : Q.filter(q => q.t === PR.topic);
   if (!pool.length) return null;
   if (pool.length > 1) pool = pool.filter(q => q.id !== PR.lastId);
   const weights = pool.map(q => { const st = S.stats[q.id]; if (S.wrong[q.id]) return 5; if (!st) return 3; return st.w > 0 ? 2 : 1; });
@@ -820,11 +1016,11 @@ function pickPractice() {
   return pool[pool.length - 1];
 }
 function renderPractice() {
-  const chips = [["all", "Todos"], ...Object.entries(TOPICS), ["wrong", "Mis errores"]];
+  const chips = [["all", "Todos"], ["img", "Señales con dibujo"], ...Object.entries(TOPICS), ["wrong", "Mis errores"]];
   const panel = h(`<section class="panel">
     <h2>Práctica por tema</h2>
     <p class="lead">Respuesta y explicación al instante. Las que fallaste salen más seguido.</p>
-    <div class="chips">${chips.map(([k, n]) => { const a = k !== "all" && k !== "wrong" ? topicAcc(k) : null; const cnt = k === "wrong" ? Object.keys(S.wrong).length : null; return `<button class="chip" type="button" data-k="${k}" aria-pressed="${PR.topic === k}">${esc(n)}${a ? ` <span class="p">${a.pct}%</span>` : ""}${cnt != null ? ` <span class="p">${cnt}</span>` : ""}</button>`; }).join("")}</div>
+    <div class="chips">${chips.map(([k, n]) => { const a = TOPICS[k] ? topicAcc(k) : null; const cnt = k === "wrong" ? Object.keys(S.wrong).length : null; return `<button class="chip" type="button" data-k="${k}" aria-pressed="${PR.topic === k}">${esc(n)}${a ? ` <span class="p">${a.pct}%</span>` : ""}${cnt != null ? ` <span class="p">${cnt}</span>` : ""}</button>`; }).join("")}</div>
     <div class="progress"><div class="label"><span>Esta sesión: <span class="num">${PR.ok}</span> de <span class="num">${PR.n}</span> bien</span></div></div>
     <div class="qslot"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" type="button" id="prNext">Siguiente</button></div>
